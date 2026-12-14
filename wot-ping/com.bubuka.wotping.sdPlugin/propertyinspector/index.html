@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WoT Ping</title>
+  <link rel="stylesheet" href="pi.css" />
+</head>
+<body>
+  <div class="pi">
+
+    <!-- 1. Сервер -->
+    <section class="section">
+      <div class="section-title" data-i18n="sectionServer"></div>
+      <div class="row">
+        <label class="label" for="server" data-i18n="labelServer"></label>
+        <select id="server" class="control"></select>
+      </div>
+      <div class="hint" id="serverDetail"></div>
+    </section>
+
+    <!-- 2. Обновление -->
+    <section class="section">
+      <div class="section-title" data-i18n="sectionUpdate"></div>
+      <div class="row">
+        <label class="label" for="interval" data-i18n="labelInterval"></label>
+        <div class="control inline">
+          <input id="interval" type="number" min="1" max="99" step="1" value="1" />
+          <span class="unit" data-i18n="unitSec"></span>
+        </div>
+      </div>
+      <div class="hint" data-i18n="hintInterval"></div>
+    </section>
+
+    <!-- 3. Первая строка -->
+    <section class="section">
+      <div class="section-title" data-i18n="sectionTitle"></div>
+      <div class="hint" data-i18n="titleInfo"></div>
+    </section>
+
+    <!-- 4. Вторая строка: надпись -->
+    <section class="section">
+      <div class="section-title" data-i18n="sectionName"></div>
+      <div class="row check">
+        <input id="showName" type="checkbox" checked />
+        <label class="check-label" for="showName" data-i18n="labelShowName"></label>
+      </div>
+      <div id="nameOnly">
+        <div class="row">
+          <label class="label" for="nameText" data-i18n="labelNameText"></label>
+          <input id="nameText" class="control" type="text" maxlength="40" />
+        </div>
+        <div class="row">
+          <label class="label" for="nameFontFamily" data-i18n="labelFont"></label>
+          <select id="nameFontFamily" class="control"></select>
+        </div>
+        <div class="row">
+          <label class="label" for="nameFontSize" data-i18n="labelSize"></label>
+          <div class="control inline">
+            <input id="nameFontSize" type="number" min="12" max="120" step="1" value="26" />
+            <span class="unit" data-i18n="unitPx"></span>
+          </div>
+        </div>
+        <div class="row">
+          <label class="label" for="nameColor" data-i18n="labelNameColor"></label>
+          <div class="control inline">
+            <input id="nameColor" type="color" value="#e6edf5" />
+          </div>
+        </div>
+        <div class="hint" data-i18n="hintName"></div>
+      </div>
+    </section>
+
+    <!-- 5. Третья строка: пинг -->
+    <section class="section">
+      <div class="section-title" data-i18n="sectionPing"></div>
+      <div id="pingOnly">
+        <div class="row">
+          <label class="label" for="pingFontFamily" data-i18n="labelFont"></label>
+          <select id="pingFontFamily" class="control"></select>
+        </div>
+        <div class="row">
+          <label class="label" for="pingFontSize" data-i18n="labelSize"></label>
+          <div class="control inline">
+            <input id="pingFontSize" type="number" min="12" max="120" step="1" value="70" />
+            <span class="unit" data-i18n="unitPx"></span>
+          </div>
+        </div>
+        <div class="row check">
+          <input id="showUnit" type="checkbox" checked />
+          <label class="check-label" for="showUnit" data-i18n="labelUnit"></label>
+        </div>
+        <div class="row check">
+          <input id="colorize" type="checkbox" checked />
+          <label class="check-label" for="colorize" data-i18n="labelColorize"></label>
+        </div>
+        <div class="row" id="valueColorRow">
+          <label class="label" for="valueColor" data-i18n="labelValueColor"></label>
+          <div class="control inline">
+            <input id="valueColor" type="color" value="#e6edf5" />
+          </div>
+        </div>
+        <div class="hint" data-i18n="hintPing"></div>
+        <div class="hint" data-i18n="hintColorize"></div>
+      </div>
+    </section>
+
+    <!-- 6. Положение строк -->
+    <section class="section">
+      <div class="section-title" data-i18n="sectionPosition"></div>
+      <div class="row">
+        <label class="label" for="valign" data-i18n="labelValign"></label>
+        <select id="valign" class="control">
+          <option value="top" data-i18n="valignTop"></option>
+          <option value="middle" data-i18n="valignMiddle"></option>
+          <option value="bottom" data-i18n="valignBottom"></option>
+        </select>
+      </div>
+      <div class="hint" data-i18n="hintValign"></div>
+    </section>
+
+    <!-- 7. Цвета и пороги -->
+    <section class="section" id="colorsSection">
+      <div class="section-title" data-i18n="sectionColors"></div>
+
+      <div class="level">
+        <input id="colorGreen" type="color" value="#3ddc67" aria-labelledby="nameGreen" />
+        <span class="level-name" id="nameGreen" data-i18n="levelGreen"></span>
+        <span class="level-rule">
+          <span data-i18n="upTo"></span>
+          <input id="thresholdGreen" type="number" min="1" max="6000" step="1" value="45" />
+          <span data-i18n="unitMs"></span>
+        </span>
+      </div>
+
+      <div class="level">
+        <input id="colorYellow" type="color" value="#f2ce3c" aria-labelledby="nameYellow" />
+        <span class="level-name" id="nameYellow" data-i18n="levelYellow"></span>
+        <span class="level-rule">
+          <span data-i18n="upTo"></span>
+          <input id="thresholdYellow" type="number" min="1" max="6000" step="1" value="90" />
+          <span data-i18n="unitMs"></span>
+        </span>
+      </div>
+
+      <div class="level">
+        <input id="colorOrange" type="color" value="#f79a2b" aria-labelledby="nameOrange" />
+        <span class="level-name" id="nameOrange" data-i18n="levelOrange"></span>
+        <span class="level-rule">
+          <span data-i18n="upTo"></span>
+          <input id="thresholdOrange" type="number" min="1" max="6000" step="1" value="140" />
+          <span data-i18n="unitMs"></span>
+        </span>
+      </div>
+
+      <div class="level">
+        <input id="colorRed" type="color" value="#ff5252" aria-labelledby="nameRed" />
+        <span class="level-name" id="nameRed" data-i18n="levelRed"></span>
+        <span class="level-rule" id="redRule"></span>
+      </div>
+
+      <div class="hint" data-i18n="hintColors"></div>
+    </section>
+
+    <!-- 8. Фон клавиши -->
+    <section class="section" id="backgroundSection">
+      <div class="section-title" data-i18n="sectionBackground"></div>
+      <div class="bg-row">
+        <div class="bg-preview" id="bgPreview">
+          <span class="bg-empty" data-i18n="bgEmpty"></span>
+        </div>
+        <div class="bg-actions">
+          <label class="btn" id="bgPick">
+            <span data-i18n="bgPick"></span>
+            <input id="bgFile" class="visually-hidden" type="file" accept="image/*" />
+          </label>
+          <button type="button" class="btn" id="bgClear" data-i18n="bgClear"></button>
+        </div>
+      </div>
+      <div class="hint hint-error" id="bgError" hidden></div>
+      <div class="hint" data-i18n="hintBackground"></div>
+    </section>
+
+    <!-- 9. Язык -->
+    <section class="section">
+      <div class="section-title" data-i18n="sectionLanguage"></div>
+      <div class="row">
+        <label class="label" for="language" data-i18n="labelLanguage"></label>
+        <select id="language" class="control">
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div class="hint" data-i18n="hintLanguage"></div>
+    </section>
+
+    <!-- 10. Помощь -->
+    <details class="help">
+      <summary data-i18n="helpTitle"></summary>
+      <div class="help-body" id="helpBody"></div>
+    </details>
+  </div>
+
+  <script src="pi.js"></script>
+</body>
+</html>

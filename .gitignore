@@ -1,0 +1,11 @@
+# зависимости и артефакты сборки
+node_modules/
+*.log
+logs/
+
+# служебные файлы ОС и редакторов
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

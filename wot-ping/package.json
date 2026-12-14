@@ -1,0 +1,21 @@
+{
+  "name": "wot-ping-streamdeck",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rollup -c",
+    "watch": "rollup -c -w --watch.onEnd=\"streamdeck restart com.bubuka.wotping\"",
+    "validate": "streamdeck validate com.bubuka.wotping.sdPlugin",
+    "pack": "streamdeck pack com.bubuka.wotping.sdPlugin --output dist -f"
+  },
+  "dependencies": {
+    "@elgato/streamdeck": "3.0.8"
+  },
+  "devDependencies": {
+    "@elgato/cli": "^1.10.7",
+    "@rollup/plugin-commonjs": "^29.0.2",
+    "@rollup/plugin-node-resolve": "^15.2.2",
+    "@rollup/plugin-terser": "^1.0.0",
+    "rollup": "^4.0.2"
+  }
+}
