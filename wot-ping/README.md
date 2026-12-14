@@ -1,5 +1,7 @@
 # WoT Ping — плагин Stream Deck
 
+![WoT Ping](images/hero.jpg)
+
 Показывает на клавише пинг до выбранного игрового сервера.
 
 ```
@@ -7,6 +9,14 @@ RU1        <- 1-я строка: штатный заголовок (Title), по
 RU1        <- 2-я строка: надпись (по умолчанию имя сервера), свой шрифт/размер/цвет
 48 мс      <- 3-я строка: пинг, свой шрифт и размер, цвет по порогам
 ```
+
+## Скриншоты
+
+| Настройки | Клавиша на устройстве |
+|---|---|
+| ![Настройки](images/screenshot-2.png) | ![Клавиша](images/screenshot-3.jpg) |
+
+Ещё: [скриншот 1](images/screenshot-1.jpg) · [скриншот 4](images/screenshot-4.jpg)
 
 ## Что умеет
 
@@ -123,21 +133,21 @@ RU1        <- 2-я строка: надпись (по умолчанию имя 
 | `src/background.js` | чтение файла фона по пути (запасной путь для PI) |
 | `rollup.config.mjs` | сборка `src/` → `com.bubuka.wotping.sdPlugin/bin/plugin.js` |
 | `com.bubuka.wotping.sdPlugin/` | готовый плагин: манифест, бандл, property inspector, иконки |
+| `images/` | `hero.jpg` для шапки README и скриншоты `screenshot-1…4` |
+| `publish.ps1` | сборка, проверка, упаковка и публикация в GitHub одной командой |
 
 ## Разработка
 
 Сборка (rollup + terser), проверка и упаковка — через npm-скрипты:
 
 ```powershell
-cd wot-ping
 npm install
 npm run build      # src/ -> com.bubuka.wotping.sdPlugin/bin/plugin.js
 npm run validate   # streamdeck validate
 npm run pack       # dist/com.bubuka.wotping.streamDeckPlugin
 ```
 
-Перезапуск установленного плагина без перезапуска Stream Deck
-(CLI лежит в devDependencies, поэтому `npx`):
+Перезапуск установленного плагина без перезапуска Stream Deck:
 
 ```powershell
 npx streamdeck restart com.bubuka.wotping
@@ -148,7 +158,14 @@ npx streamdeck restart com.bubuka.wotping
 пакет (`npm run pack` → открыть `.streamDeckPlugin`) или после закрытия
 приложения.
 
-Тесты не входят в репозиторий (лежат в рабочей папке разработчика):
+Публикация в GitHub-репозиторий одной командой (сборка, проверка, упаковка,
+копирование и push):
+
+```powershell
+.\publish.ps1
+```
+
+Тесты не входят в поставку (лежат в рабочей папке разработчика):
 
 - `test-ping.js` — разбор вывода `ping.exe` (cp866), реальные ICMP-запросы,
   отрисовка SVG, настройки по умолчанию и миграция старых.

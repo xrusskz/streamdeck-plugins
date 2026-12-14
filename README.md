@@ -1,5 +1,7 @@
 # Stream Deck plugins
 
+![WoT Ping](wot-ping/images/hero.jpg)
+
 Плагины для Elgato Stream Deck: исходники и готовые к установке пакеты.
 
 | Плагин | Что делает | Платформа | Папка |
@@ -40,6 +42,16 @@ npm run pack       # dist/<uuid>.streamDeckPlugin
 Подробности, грабли и заметки по отладке — в `README.md` соответствующего
 плагина.
 
+## Скриншоты
+
+WoT Ping — клавиша с пингом в интерфейсе Stream Deck:
+
+| Настройки | Клавиша на устройстве |
+|---|---|
+| ![Настройки](wot-ping/images/screenshot-2.png) | ![Клавиша](wot-ping/images/screenshot-3.jpg) |
+
+Ещё: [скриншот 1](wot-ping/images/screenshot-1.jpg) · [скриншот 4](wot-ping/images/screenshot-4.jpg)
+
 ## Структура репозитория
 
 ```
@@ -47,6 +59,7 @@ wot-ping/                            # один плагин — одна пап
 ├─ src/                              # исходники (ESM)
 ├─ com.bubuka.wotping.sdPlugin/      # готовый плагин: манифест, бандл, PI, иконки
 ├─ dist/                             # собранный .streamDeckPlugin
+├─ images/                           # hero.jpg для шапки README и скриншоты
 ├─ rollup.config.mjs
 └─ package.json
 ```
