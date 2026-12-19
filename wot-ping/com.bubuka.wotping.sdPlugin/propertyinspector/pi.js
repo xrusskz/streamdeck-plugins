@@ -108,6 +108,12 @@ const I18N = {
     unitPx: 'px',
     unitPxShort: 'px',
     labelColorize: 'Окрашивать по порогам',
+    titleMoveUp: 'Переместить строку вверх',
+    titleMoveDown: 'Переместить строку вниз',
+    titleSizeUp: 'Увеличить размер',
+    titleSizeDown: 'Уменьшить размер',
+    titleIntervalUp: 'Увеличить период',
+    titleIntervalDown: 'Уменьшить период',
     phServer: '(имя сервера)',
     phPing: '(пинг)',
     phUnit: '(мс)',
@@ -163,6 +169,12 @@ const I18N = {
     unitPx: 'px',
     unitPxShort: 'px',
     labelColorize: 'Colour by thresholds',
+    titleMoveUp: 'Move the line up',
+    titleMoveDown: 'Move the line down',
+    titleSizeUp: 'Increase size',
+    titleSizeDown: 'Decrease size',
+    titleIntervalUp: 'Increase interval',
+    titleIntervalDown: 'Decrease interval',
     phServer: '(server name)',
     phPing: '(ping)',
     phUnit: '(ms)',
@@ -398,6 +410,9 @@ function applyStaticText() {
   document.querySelectorAll('[data-i18n]').forEach((node) => {
     node.textContent = t(node.getAttribute('data-i18n'));
   });
+  document.querySelectorAll('[data-i18n-title]').forEach((node) => {
+    node.title = t(node.getAttribute('data-i18n-title'));
+  });
   el.helpBody.innerHTML = t('helpBody');
 
   el.line1Text.placeholder = t('phServer');
@@ -497,13 +512,13 @@ function updateEnabledState() {
   [el.line1Text, el.line1Font, el.line1Size, el.line1Y, el.line1Color].forEach((input) => {
     input.disabled = !showLine1;
   });
-  setStepsDisabled('line1Y', !showLine1);
+  setStepsDisabled(el.line1Body, !showLine1);
 
   el.line3Body.classList.toggle('is-disabled', !showLine3);
   [el.line3Text, el.line3Font, el.line3Size, el.line3Y, el.line3Color].forEach((input) => {
     input.disabled = !showLine3;
   });
-  setStepsDisabled('line3Y', !showLine3);
+  setStepsDisabled(el.line3Body, !showLine3);
 
   el.valueColor.disabled = colorize;
   el.valueColorRow.classList.toggle('is-disabled', colorize);
@@ -596,23 +611,31 @@ function bindLine(n, colorField) {
   }
 }
 
-// Стрелки ↑/↓ у поля положения приглушаются вместе с полем скрытой строки.
-function setStepsDisabled(fieldId, disabled) {
-  document.querySelectorAll(`.step-btn[data-stepper="${fieldId}"]`).forEach((button) => {
+// Стрелки ▲/▼ внутри строки приглушаются вместе с полем скрытой строки.
+function setStepsDisabled(scope, disabled) {
+  if (!scope) return;
+  scope.querySelectorAll('.step-btn').forEach((button) => {
     button.disabled = disabled;
   });
 }
 
-// Стрелки у поля положения: шаг 1 px, вверх — меньше Y, вниз — больше Y.
+// Стрелки шага у числовых полей: шаг берётся из step/min/max самого поля.
+// У положения ▲ — вверх (меньше Y), ▼ — вниз; у размеров и периода ▲ — больше.
 function onStepClick(event) {
   const button = event.currentTarget;
+  if (button.disabled) return;
   const input = el[button.getAttribute('data-stepper')];
   const dir = Number(button.getAttribute('data-dir')) || 0;
   if (!input) return;
 
   const field = input.id;
-  const current = settings[field];
-  settings[field] = clampInt(current + dir, LIMITS.position.min, LIMITS.position.max, current);
+  const current = Number(settings[field]);
+  const min = Number.isFinite(Number(input.min)) ? Number(input.min) : LIMITS.position.min;
+  const max = Number.isFinite(Number(input.max)) ? Number(input.max) : LIMITS.position.max;
+  const step = Number(input.step) > 0 ? Number(input.step) : 1;
+  const base = Number.isFinite(current) ? current : min;
+
+  settings[field] = clampInt(base + dir * step, min, max, base);
   save();
 }
 

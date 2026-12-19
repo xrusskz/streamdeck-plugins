@@ -25,8 +25,10 @@
       <div class="row">
         <label class="label" for="interval" data-i18n="labelInterval"></label>
         <div class="control inline">
-          <input id="interval" type="number" min="1" max="99" step="1" value="1" />
+          <input id="interval" class="pos-input" type="number" min="1" max="99" step="1" value="1" />
           <span class="unit" data-i18n="unitSec"></span>
+          <button type="button" class="step-btn" data-stepper="interval" data-dir="-1" data-i18n-title="titleIntervalUp">&#9650;</button>
+          <button type="button" class="step-btn" data-stepper="interval" data-dir="1" data-i18n-title="titleIntervalDown">&#9660;</button>
         </div>
       </div>
       <div class="hint" data-i18n="hintInterval"></div>
@@ -51,17 +53,19 @@
         <div class="row">
           <label class="label" for="line1Size" data-i18n="labelSize"></label>
           <div class="control inline">
-            <input id="line1Size" type="number" min="12" max="120" step="1" value="26" />
+            <input id="line1Size" class="pos-input" type="number" min="12" max="120" step="1" value="26" />
             <span class="unit" data-i18n="unitPx"></span>
+            <button type="button" class="step-btn" data-stepper="line1Size" data-dir="1" data-i18n-title="titleSizeUp">&#9650;</button>
+            <button type="button" class="step-btn" data-stepper="line1Size" data-dir="-1" data-i18n-title="titleSizeDown">&#9660;</button>
           </div>
         </div>
         <div class="row">
           <label class="label" for="line1Y" data-i18n="labelPosition"></label>
-          <div class="control inline stepper">
-            <button type="button" class="step-btn" data-stepper="line1Y" data-dir="-1" title="0" aria-label="up">&#9650;</button>
-            <input id="line1Y" type="number" min="0" max="144" step="1" value="8" />
-            <button type="button" class="step-btn" data-stepper="line1Y" data-dir="1" title="144" aria-label="down">&#9660;</button>
+          <div class="control inline">
+            <input id="line1Y" class="pos-input" type="number" min="0" max="144" step="1" value="8" />
             <span class="unit" data-i18n="unitPxShort"></span>
+            <button type="button" class="step-btn" data-stepper="line1Y" data-dir="-1" data-i18n-title="titleMoveUp">&#9650;</button>
+            <button type="button" class="step-btn" data-stepper="line1Y" data-dir="1" data-i18n-title="titleMoveDown">&#9660;</button>
           </div>
         </div>
         <div class="row">
@@ -90,17 +94,19 @@
         <div class="row">
           <label class="label" for="line2Size" data-i18n="labelSize"></label>
           <div class="control inline">
-            <input id="line2Size" type="number" min="12" max="120" step="1" value="70" />
+            <input id="line2Size" class="pos-input" type="number" min="12" max="120" step="1" value="70" />
             <span class="unit" data-i18n="unitPx"></span>
+            <button type="button" class="step-btn" data-stepper="line2Size" data-dir="1" data-i18n-title="titleSizeUp">&#9650;</button>
+            <button type="button" class="step-btn" data-stepper="line2Size" data-dir="-1" data-i18n-title="titleSizeDown">&#9660;</button>
           </div>
         </div>
         <div class="row">
           <label class="label" for="line2Y" data-i18n="labelPosition"></label>
-          <div class="control inline stepper">
-            <button type="button" class="step-btn" data-stepper="line2Y" data-dir="-1" title="0" aria-label="up">&#9650;</button>
-            <input id="line2Y" type="number" min="0" max="144" step="1" value="44" />
-            <button type="button" class="step-btn" data-stepper="line2Y" data-dir="1" title="144" aria-label="down">&#9660;</button>
+          <div class="control inline">
+            <input id="line2Y" class="pos-input" type="number" min="0" max="144" step="1" value="44" />
             <span class="unit" data-i18n="unitPxShort"></span>
+            <button type="button" class="step-btn" data-stepper="line2Y" data-dir="-1" data-i18n-title="titleMoveUp">&#9650;</button>
+            <button type="button" class="step-btn" data-stepper="line2Y" data-dir="1" data-i18n-title="titleMoveDown">&#9660;</button>
           </div>
         </div>
         <div class="row check">
@@ -137,17 +143,19 @@
         <div class="row">
           <label class="label" for="line3Size" data-i18n="labelSize"></label>
           <div class="control inline">
-            <input id="line3Size" type="number" min="12" max="120" step="1" value="24" />
+            <input id="line3Size" class="pos-input" type="number" min="12" max="120" step="1" value="24" />
             <span class="unit" data-i18n="unitPx"></span>
+            <button type="button" class="step-btn" data-stepper="line3Size" data-dir="1" data-i18n-title="titleSizeUp">&#9650;</button>
+            <button type="button" class="step-btn" data-stepper="line3Size" data-dir="-1" data-i18n-title="titleSizeDown">&#9660;</button>
           </div>
         </div>
         <div class="row">
           <label class="label" for="line3Y" data-i18n="labelPosition"></label>
-          <div class="control inline stepper">
-            <button type="button" class="step-btn" data-stepper="line3Y" data-dir="-1" title="0" aria-label="up">&#9650;</button>
-            <input id="line3Y" type="number" min="0" max="144" step="1" value="116" />
-            <button type="button" class="step-btn" data-stepper="line3Y" data-dir="1" title="144" aria-label="down">&#9660;</button>
+          <div class="control inline">
+            <input id="line3Y" class="pos-input" type="number" min="0" max="144" step="1" value="116" />
             <span class="unit" data-i18n="unitPxShort"></span>
+            <button type="button" class="step-btn" data-stepper="line3Y" data-dir="-1" data-i18n-title="titleMoveUp">&#9650;</button>
+            <button type="button" class="step-btn" data-stepper="line3Y" data-dir="1" data-i18n-title="titleMoveDown">&#9660;</button>
           </div>
         </div>
         <div class="row">
