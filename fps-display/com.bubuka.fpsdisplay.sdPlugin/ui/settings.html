@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FPS Display</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="pi">
+
+    <!-- Язык -->
+    <section class="section">
+      <div class="section-title" data-i18n="language">Language</div>
+      <div class="row">
+        <label class="label" for="language" data-i18n="language">Language</label>
+        <select id="language" class="control">
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div class="hint" data-i18n-hint="languageHint"></div>
+    </section>
+
+    <!-- Первая строка -->
+    <section class="section">
+      <div class="section-title" data-i18n="line1Title">Line 1</div>
+      <div class="row check">
+        <input id="showLine1" type="checkbox" checked />
+        <label class="check-label" for="showLine1" data-i18n="showLine1">Show line</label>
+      </div>
+
+      <div id="line1Body">
+        <div class="row">
+          <label class="label" for="line1Text" data-i18n="line1Text">Text</label>
+          <input id="line1Text" class="control" type="text" value="FPS" maxlength="24" />
+        </div>
+
+        <div class="row">
+          <label class="label" for="line1Font" data-i18n="line1Font">Font</label>
+          <select id="line1Font" class="control">
+            <option value="Segoe UI">Segoe UI</option>
+            <option value="Arial">Arial</option>
+            <option value="Tahoma">Tahoma</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Trebuchet MS">Trebuchet MS</option>
+            <option value="Calibri">Calibri</option>
+            <option value="Consolas">Consolas</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Impact">Impact</option>
+            <option value="Comic Sans MS">Comic Sans MS</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label class="label" for="line1FontSize" data-i18n="line1FontSize">Font size</label>
+          <div class="control inline">
+            <input id="line1FontSize" class="pos-input" type="number" min="6" max="64" step="1" value="24" />
+            <span class="unit" data-i18n="unitPx">px</span>
+            <button type="button" class="step-btn" id="line1FontSizeInc" aria-label="+">&#9650;</button>
+            <button type="button" class="step-btn" id="line1FontSizeDec" aria-label="-">&#9660;</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="label" for="line1Y" data-i18n="line1Y">Vertical position</label>
+          <div class="control inline">
+            <input id="line1Y" class="pos-input" type="number" min="0" max="144" step="1" value="16" />
+            <span class="unit" data-i18n="unitPx">px</span>
+            <button type="button" class="step-btn" id="line1YInc" aria-label="+">&#9650;</button>
+            <button type="button" class="step-btn" id="line1YDec" aria-label="-">&#9660;</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="label" for="line1Color" data-i18n="line1Color">Color</label>
+          <div class="control inline">
+            <input id="line1Color" type="color" value="#FFFFFF" />
+          </div>
+        </div>
+      </div>
+      <div class="hint" data-i18n-hint="line1Hint"></div>
+    </section>
+
+    <!-- Вторая строка -->
+    <section class="section">
+      <div class="section-title" data-i18n="line2Title">Line 2</div>
+
+      <div class="row">
+        <label class="label" for="line2Text" data-i18n="line2Text">Text</label>
+        <input id="line2Text" class="control" type="text" value="" maxlength="24"
+               placeholder="" data-i18n-placeholder="line2TextPlaceholder" />
+      </div>
+
+      <div class="row">
+        <label class="label" for="line2Font" data-i18n="line2Font">Font</label>
+        <select id="line2Font" class="control">
+          <option value="Segoe UI">Segoe UI</option>
+          <option value="Arial">Arial</option>
+          <option value="Tahoma">Tahoma</option>
+          <option value="Verdana">Verdana</option>
+          <option value="Trebuchet MS">Trebuchet MS</option>
+          <option value="Calibri">Calibri</option>
+          <option value="Consolas">Consolas</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Times New Roman">Times New Roman</option>
+          <option value="Courier New">Courier New</option>
+          <option value="Impact">Impact</option>
+          <option value="Comic Sans MS">Comic Sans MS</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label class="label" for="line2FontSize" data-i18n="line2FontSize">Font size</label>
+        <div class="control inline">
+          <input id="line2FontSize" class="pos-input" type="number" min="6" max="64" step="1" value="36" />
+          <span class="unit" data-i18n="unitPx">px</span>
+          <button type="button" class="step-btn" id="line2FontSizeInc" aria-label="+">&#9650;</button>
+          <button type="button" class="step-btn" id="line2FontSizeDec" aria-label="-">&#9660;</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="label" for="line2Y" data-i18n="line2Y">Vertical position</label>
+        <div class="control inline">
+          <input id="line2Y" class="pos-input" type="number" min="0" max="144" step="1" value="72" />
+          <span class="unit" data-i18n="unitPx">px</span>
+          <button type="button" class="step-btn" id="line2YInc" aria-label="+">&#9650;</button>
+          <button type="button" class="step-btn" id="line2YDec" aria-label="-">&#9660;</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label class="label" for="line2Color" data-i18n="line2Color">Color</label>
+        <div class="control inline">
+          <input id="line2Color" type="color" value="#00E5FF" />
+        </div>
+      </div>
+      <div class="hint" data-i18n-hint="line2Hint"></div>
+    </section>
+
+    <!-- Третья строка -->
+    <section class="section">
+      <div class="section-title" data-i18n="line3Title">Line 3</div>
+      <div class="row check">
+        <input id="showMs" type="checkbox" checked />
+        <label class="check-label" for="showMs" data-i18n="showMs">Show "ms"</label>
+      </div>
+
+      <div id="line3Body">
+        <div class="row">
+          <label class="label" for="line3Text" data-i18n="line3Text">Text</label>
+          <input id="line3Text" class="control" type="text" value="ms" maxlength="24" />
+        </div>
+
+        <div class="row">
+          <label class="label" for="line3Font" data-i18n="line3Font">Font</label>
+          <select id="line3Font" class="control">
+            <option value="Segoe UI">Segoe UI</option>
+            <option value="Arial">Arial</option>
+            <option value="Tahoma">Tahoma</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Trebuchet MS">Trebuchet MS</option>
+            <option value="Calibri">Calibri</option>
+            <option value="Consolas">Consolas</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Courier New">Courier New</option>
+            <option value="Impact">Impact</option>
+            <option value="Comic Sans MS">Comic Sans MS</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label class="label" for="line3FontSize" data-i18n="line3FontSize">Font size</label>
+          <div class="control inline">
+            <input id="line3FontSize" class="pos-input" type="number" min="6" max="64" step="1" value="24" />
+            <span class="unit" data-i18n="unitPx">px</span>
+            <button type="button" class="step-btn" id="line3FontSizeInc" aria-label="+">&#9650;</button>
+            <button type="button" class="step-btn" id="line3FontSizeDec" aria-label="-">&#9660;</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="label" for="line3Y" data-i18n="line3Y">Vertical position</label>
+          <div class="control inline">
+            <input id="line3Y" class="pos-input" type="number" min="0" max="144" step="1" value="132" />
+            <span class="unit" data-i18n="unitPx">px</span>
+            <button type="button" class="step-btn" id="line3YInc" aria-label="+">&#9650;</button>
+            <button type="button" class="step-btn" id="line3YDec" aria-label="-">&#9660;</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="label" for="line3Color" data-i18n="line3Color">Color</label>
+          <div class="control inline">
+            <input id="line3Color" type="color" value="#00E5FF" />
+          </div>
+        </div>
+      </div>
+      <div class="hint" data-i18n-hint="line3Hint"></div>
+    </section>
+
+    <!-- Обновление -->
+    <section class="section">
+      <div class="section-title" data-i18n="updateTitle">Update</div>
+      <div class="row">
+        <label class="label" for="updateInterval" data-i18n="updateInterval">Interval (s)</label>
+        <div class="control inline">
+          <input id="updateInterval" class="pos-input" type="number" min="1" max="99" step="1" value="1" />
+          <span class="unit" data-i18n="unitSec">sec</span>
+          <button type="button" class="step-btn" id="updateIntervalInc" aria-label="+">&#9650;</button>
+          <button type="button" class="step-btn" id="updateIntervalDec" aria-label="-">&#9660;</button>
+        </div>
+      </div>
+      <div class="hint" data-i18n-hint="updateIntervalHint"></div>
+    </section>
+
+    <!-- Процесс игры -->
+    <section class="section">
+      <div class="section-title" data-i18n="dataSourceTitle">Data source</div>
+      <div class="row">
+        <label class="label" for="processName" data-i18n="processName">Game process</label>
+        <input id="processName" class="control" type="text" value=""
+               placeholder="game.exe" data-i18n-placeholder="processNamePlaceholder" />
+      </div>
+      <div class="hint" data-i18n-hint="processNameHint"></div>
+    </section>
+
+    <!-- Фон клавиши -->
+    <section class="section">
+      <div class="section-title" data-i18n="backgroundTitle">Key background</div>
+      <div class="bg-row">
+        <div class="bg-preview" id="bgPreview">
+          <span class="bg-empty" data-i18n="bgEmpty">No background</span>
+        </div>
+        <div class="bg-actions">
+          <label class="btn" id="bgPick">
+            <span data-i18n="bgPick">Choose image...</span>
+            <input id="bgFile" class="visually-hidden" type="file" accept="image/*" />
+          </label>
+          <button type="button" class="btn" id="bgClear" data-i18n="bgClear">Remove background</button>
+        </div>
+      </div>
+      <div class="hint hint-error" id="bgError" hidden></div>
+      <div class="hint" data-i18n-hint="backgroundHint"></div>
+    </section>
+
+    <!-- Помощь (сворачиваемая) -->
+    <details class="help" id="helpDetails">
+      <summary data-i18n="helpTitle">Help</summary>
+      <div class="help-body" data-i18n="helpText"></div>
+    </details>
+  </div>
+  <script src="settings.js"></script>
+</body>
+</html>
