@@ -1,15 +1,19 @@
 # Stream Deck plugins
 
-| WoT Ping | StatusWoT |
-|---|---|
-| ![WoT Ping](wot-ping/images/hero.jpg) | ![StatusWoT](status-wot/images/hero.png) |
+| WoT Ping |
+|---|
+| ![WoT Ping](wot-ping/images/hero.jpg) |
+
+| StatusWoT |
+|---|
+| ![StatusWoT](status-wot/images/image.png) |
 
 Плагины для Elgato Stream Deck: исходники и готовые к установке пакеты.
 
 | Плагин | Что делает | Платформа | Папка |
 |---|---|---|---|
-| **WoT Ping** | ICMP-пинг до игрового сервера World of Tanks / «Мир танков» на клавише: три строки (заголовок, надпись, пинг), цвет по порогам, свой фон | Windows | [`wot-ping/`](wot-ping/) |
-| **StatusWoT** | Число игроков онлайн на серверах World of Tanks на клавише: четыре строки (заголовок, надпись, число, «игроков»), цвет по порогам игроков (30 000 / 20 000 / 10 000), свой фон. Данные — wgstatus.com | Windows | [`status-wot/`](status-wot/) |
+| **WoT Ping** | ICMP-пинг до игрового сервера World of Tanks / «Мир танков» на клавише: три строки (заголовок, надпись, пинг), цвет по порогам, свой фон | Windows | [`переход`](wot-ping/) |
+| **StatusWoT** | Число игроков онлайн на серверах World of Tanks на клавише: четыре строки (заголовок, надпись, число, «игроков»), цвет по порогам игроков (30 000 / 20 000 / 10 000), свой фон. Данные — wgstatus.com | Windows | [`переход`](status-wot/) |
 
 ## Установка плагинов
 
