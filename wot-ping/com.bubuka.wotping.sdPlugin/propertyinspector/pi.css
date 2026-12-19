@@ -5,13 +5,34 @@
 */
 
 :root {
-  --bg: #2d2d2d;
+  --bg: transparent;
   --bg-input: #3d3d3d;
   --border: #4a4a4a;
   --border-dim: #3a3a3a;
-  --text: #d8d8d8;
-  --text-dim: #9a9a9a;
+  --text: #ffffff;   /* названия полей */
+  --text-dim: #9a9a9a; /* подсказки и примечания */
+  --title: #00b8d4;  /* заголовки секций */
   --focus: #7a7a7a;
+}
+
+/* Светлая тема приложения: белый текст меняется на чёрный */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-input: #f0f0f0;
+    --border: #c4c4c4;
+    --border-dim: #d8d8d8;
+    --text: #000000;
+    --text-dim: #6b6b6b;
+    --focus: #8a8a8a;
+  }
+
+  input[type="text"]::placeholder {
+    color: #8a8a8a;
+  }
+
+  .step-btn:active {
+    background: #dcdcdc;
+  }
 }
 
 * {
@@ -44,7 +65,7 @@ body {
 
 .section-title {
   margin-bottom: 6px;
-  color: var(--text-dim);
+  color: var(--title);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -73,7 +94,7 @@ body {
 
 .label {
   flex: 0 0 84px;
-  color: var(--text-dim);
+  color: var(--text);
   text-align: right;
   font-weight: 600;
 }
