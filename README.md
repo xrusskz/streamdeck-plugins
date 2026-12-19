@@ -52,6 +52,20 @@ WoT Ping — клавиша с пингом в интерфейсе Stream Deck:
 
 Ещё: [скриншот 1](wot-ping/images/screenshot-1.jpg) · [скриншот 4](wot-ping/images/screenshot-4.jpg)
 
+## Изображения для карточки в Elgato Marketplace
+
+Три изображения галереи (PNG, 1920 × 960) и иконка (PNG, 288 × 288) — в
+`wot-ping/images/`:
+
+| Обзор устройства | Цветовые пороги | Настройки |
+|---|---|---|
+| ![Обзор](wot-ping/images/gallery-1.png) | ![Пороги](wot-ping/images/gallery-2.png) | ![Настройки](wot-ping/images/gallery-3.png) |
+
+- `gallery-1.png` — устройство с 14 серверами (также используется как thumbnail);
+- `gallery-2.png` — четыре уровня порогов: 45 / 90 / 140 мс и выше;
+- `gallery-3.png` — property inspector и примеры кастомных клавиш;
+- `icon-288.png` — иконка карточки продукта.
+
 ## Структура репозитория
 
 ```
@@ -59,7 +73,7 @@ wot-ping/                            # один плагин — одна пап
 ├─ src/                              # исходники (ESM)
 ├─ com.bubuka.wotping.sdPlugin/      # готовый плагин: манифест, бандл, PI, иконки
 ├─ dist/                             # собранный .streamDeckPlugin
-├─ images/                           # hero.jpg для шапки README и скриншоты
+├─ images/                           # hero.jpg, скриншоты и изображения Marketplace
 ├─ rollup.config.mjs
 └─ package.json
 ```
