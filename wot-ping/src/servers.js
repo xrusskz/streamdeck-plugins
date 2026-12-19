@@ -83,15 +83,15 @@ const POSITION_MAX = CARD_HEIGHT;
 
 const DEFAULT_SHOW_LINE1 = true;
 const DEFAULT_LINE1_FONT_SIZE = 26;
-const DEFAULT_LINE1_Y = 8;
+const DEFAULT_LINE1_Y = 20;
 const DEFAULT_LINE1_COLOR = '#e6edf5';
 
 const DEFAULT_LINE2_FONT_SIZE = 70;
-const DEFAULT_LINE2_Y = 44;
+const DEFAULT_LINE2_Y = 49;
 
 const DEFAULT_SHOW_LINE3 = true;
 const DEFAULT_LINE3_FONT_SIZE = 24;
-const DEFAULT_LINE3_Y = 116;
+const DEFAULT_LINE3_Y = 114;
 const DEFAULT_LINE3_COLOR = '#93a1b5';
 
 // Окраска цифр пинга по порогам: true — 4 уровня, false — один цвет (colors.value).

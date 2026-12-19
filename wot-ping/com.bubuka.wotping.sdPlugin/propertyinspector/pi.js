@@ -44,14 +44,14 @@ const DEFAULTS = {
   line1Text: '',
   line1Font: 'Segoe UI',
   line1Size: 26,
-  line1Y: 8,
+  line1Y: 20,
   line1Color: '#e6edf5',
 
   // строка 2 — пинг (показывается всегда)
   line2Text: '',
   line2Font: 'Segoe UI',
   line2Size: 70,
-  line2Y: 44,
+  line2Y: 49,
   colorize: true,
 
   // строка 3 — «мс»
@@ -59,7 +59,7 @@ const DEFAULTS = {
   line3Text: '',
   line3Font: 'Segoe UI',
   line3Size: 24,
-  line3Y: 116,
+  line3Y: 114,
   line3Color: '#93a1b5',
 
   background: '',
