@@ -49,24 +49,6 @@ npm run pack           # dist/<uuid>.streamDeckPlugin
 Подробности, грабли и заметки по отладке — в `README.md` соответствующего
 плагина.
 
-## Скриншоты
-
-**WoT Ping** — клавиша с пингом в интерфейсе Stream Deck:
-
-| Настройки | Клавиша на устройстве |
-|---|---|
-| ![Настройки](wot-ping/images/screenshot-2.png) | ![Клавиша](wot-ping/images/screenshot-3.jpg) |
-
-Ещё: [скриншот 1](wot-ping/images/screenshot-1.jpg) · [скриншот 4](wot-ping/images/screenshot-4.jpg)
-
-**StatusWoT** — онлайн серверов в интерфейсе Stream Deck:
-
-| Настройки | Клавиши на устройстве |
-|---|---|
-| ![Настройки](status-wot/images/screenshot-1.png) | ![Клавиши](status-wot/images/gallery-1.png) |
-
-Ещё: [цвета состояния](status-wot/images/gallery-2.png) · [примеры оформления](status-wot/images/gallery-3.png)
-
 ## Изображения для карточек в Elgato Marketplace
 
 Для каждого плагина — три изображения галереи (PNG, 1920 × 960) и иконка
