@@ -82,6 +82,9 @@ const LIMITS = {
 
 const LINE_TEXT_MAX = 40;
 
+// Поля порогов: у них значение хранится не в settings[field], а в settings.thresholds.
+const THRESHOLD_FIELDS = ['thresholdGreen', 'thresholdYellow', 'thresholdOrange'];
+
 const COLOR_RE = /^#[0-9a-f]{6}$/i;
 
 const BACKGROUND_MAX_LENGTH = 400000;
@@ -114,6 +117,8 @@ const I18N = {
     titleSizeDown: 'Уменьшить размер',
     titleIntervalUp: 'Увеличить период',
     titleIntervalDown: 'Уменьшить период',
+    titleThresholdUp: 'Увеличить порог',
+    titleThresholdDown: 'Уменьшить порог',
     phServer: '(имя сервера)',
     phPing: '(пинг)',
     phUnit: '(мс)',
@@ -175,6 +180,8 @@ const I18N = {
     titleSizeDown: 'Decrease size',
     titleIntervalUp: 'Increase interval',
     titleIntervalDown: 'Decrease interval',
+    titleThresholdUp: 'Increase threshold',
+    titleThresholdDown: 'Decrease threshold',
     phServer: '(server name)',
     phPing: '(ping)',
     phUnit: '(ms)',
@@ -527,6 +534,7 @@ function updateEnabledState() {
     el.thresholdGreen, el.thresholdYellow, el.thresholdOrange].forEach((input) => {
     input.disabled = !colorize;
   });
+  setStepsDisabled(el.colorsSection, !colorize);
   el.colorsSection.classList.toggle('is-disabled', !colorize);
 }
 
@@ -629,12 +637,22 @@ function onStepClick(event) {
   if (!input) return;
 
   const field = input.id;
-  const current = Number(settings[field]);
   const min = Number.isFinite(Number(input.min)) ? Number(input.min) : LIMITS.position.min;
   const max = Number.isFinite(Number(input.max)) ? Number(input.max) : LIMITS.position.max;
   const step = Number(input.step) > 0 ? Number(input.step) : 1;
-  const base = Number.isFinite(current) ? current : min;
 
+  if (THRESHOLD_FIELDS.includes(field)) {
+    // Пороги живут в settings.thresholds и обязаны возрастать: значение поля
+    // меняем и отдаём onThresholdChange, он нормализует порядок и сохраняет.
+    const current = Number(input.value);
+    const base = Number.isFinite(current) ? current : min;
+    input.value = String(clampInt(base + dir * step, min, max, base));
+    onThresholdChange();
+    return;
+  }
+
+  const current = Number(settings[field]);
+  const base = Number.isFinite(current) ? current : min;
   settings[field] = clampInt(base + dir * step, min, max, base);
   save();
 }

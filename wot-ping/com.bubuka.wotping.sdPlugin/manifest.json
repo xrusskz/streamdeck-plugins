@@ -3,7 +3,7 @@
 	"SDKVersion": 3,
 	"UUID": "com.bubuka.wotping",
 	"Name": "WoT Ping",
-	"Version": "3.3.4.0",
+	"Version": "3.3.5.0",
 	"Author": "Bubuka",
 	"URL": "https://github.com/xrusskz/streamdeck-plugins",
 	"Description": "Shows the selected World of Tanks cluster (RU1-RU9, EU1-EU5) and its ICMP ping on a Stream Deck key. Three lines drawn by the plugin: the server name, the ping and the \"ms\" unit, each with its own text, font, size, colour and vertical position. Colour-coded latency thresholds, custom background, RU/EN interface. Requires Node.js version 24 or higher. Requires Stream Deck version 7.1 or higher.",

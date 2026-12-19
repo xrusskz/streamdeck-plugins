@@ -9,7 +9,20 @@
 <body>
   <div class="pi">
 
-    <!-- 1. Сервер -->
+    <!-- 1. Язык -->
+    <section class="section">
+      <div class="section-title" data-i18n="sectionLanguage"></div>
+      <div class="row">
+        <label class="label" for="language" data-i18n="labelLanguage"></label>
+        <select id="language" class="control">
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div class="hint" data-i18n="hintLanguage"></div>
+    </section>
+
+    <!-- 2. Сервер -->
     <section class="section">
       <div class="section-title" data-i18n="sectionServer"></div>
       <div class="row">
@@ -19,7 +32,7 @@
       <div class="hint" id="serverDetail"></div>
     </section>
 
-    <!-- 2. Обновление -->
+    <!-- 3. Обновление -->
     <section class="section">
       <div class="section-title" data-i18n="sectionUpdate"></div>
       <div class="row">
@@ -34,7 +47,7 @@
       <div class="hint" data-i18n="hintInterval"></div>
     </section>
 
-    <!-- 3. Первая строка: сервер -->
+    <!-- 4. Первая строка: сервер -->
     <section class="section">
       <div class="section-title" data-i18n="sectionLine1"></div>
       <div class="row check">
@@ -79,7 +92,7 @@
       </div>
     </section>
 
-    <!-- 4. Вторая строка: пинг -->
+    <!-- 5. Вторая строка: пинг -->
     <section class="section">
       <div class="section-title" data-i18n="sectionLine2"></div>
       <div id="line2Body">
@@ -124,7 +137,7 @@
       </div>
     </section>
 
-    <!-- 5. Третья строка: единица «мс» -->
+    <!-- 6. Третья строка: единица «мс» -->
     <section class="section">
       <div class="section-title" data-i18n="sectionLine3"></div>
       <div class="row check">
@@ -168,7 +181,7 @@
       </div>
     </section>
 
-    <!-- 6. Цвета и пороги -->
+    <!-- 7. Цвета и пороги -->
     <section class="section" id="colorsSection">
       <div class="section-title" data-i18n="sectionColors"></div>
 
@@ -177,8 +190,10 @@
         <span class="level-name" id="nameGreen" data-i18n="levelGreen"></span>
         <span class="level-rule">
           <span data-i18n="upTo"></span>
-          <input id="thresholdGreen" type="number" min="1" max="6000" step="1" value="45" />
+          <input id="thresholdGreen" class="pos-input" type="number" min="1" max="6000" step="1" value="45" />
           <span data-i18n="unitMs"></span>
+          <button type="button" class="step-btn" data-stepper="thresholdGreen" data-dir="1" data-i18n-title="titleThresholdUp">&#9650;</button>
+          <button type="button" class="step-btn" data-stepper="thresholdGreen" data-dir="-1" data-i18n-title="titleThresholdDown">&#9660;</button>
         </span>
       </div>
 
@@ -187,8 +202,10 @@
         <span class="level-name" id="nameYellow" data-i18n="levelYellow"></span>
         <span class="level-rule">
           <span data-i18n="upTo"></span>
-          <input id="thresholdYellow" type="number" min="1" max="6000" step="1" value="90" />
+          <input id="thresholdYellow" class="pos-input" type="number" min="1" max="6000" step="1" value="90" />
           <span data-i18n="unitMs"></span>
+          <button type="button" class="step-btn" data-stepper="thresholdYellow" data-dir="1" data-i18n-title="titleThresholdUp">&#9650;</button>
+          <button type="button" class="step-btn" data-stepper="thresholdYellow" data-dir="-1" data-i18n-title="titleThresholdDown">&#9660;</button>
         </span>
       </div>
 
@@ -197,8 +214,10 @@
         <span class="level-name" id="nameOrange" data-i18n="levelOrange"></span>
         <span class="level-rule">
           <span data-i18n="upTo"></span>
-          <input id="thresholdOrange" type="number" min="1" max="6000" step="1" value="140" />
+          <input id="thresholdOrange" class="pos-input" type="number" min="1" max="6000" step="1" value="140" />
           <span data-i18n="unitMs"></span>
+          <button type="button" class="step-btn" data-stepper="thresholdOrange" data-dir="1" data-i18n-title="titleThresholdUp">&#9650;</button>
+          <button type="button" class="step-btn" data-stepper="thresholdOrange" data-dir="-1" data-i18n-title="titleThresholdDown">&#9660;</button>
         </span>
       </div>
 
@@ -211,7 +230,7 @@
       <div class="hint" data-i18n="hintColors"></div>
     </section>
 
-    <!-- 7. Фон клавиши -->
+    <!-- 8. Фон клавиши -->
     <section class="section" id="backgroundSection">
       <div class="section-title" data-i18n="sectionBackground"></div>
       <div class="bg-row">
@@ -228,19 +247,6 @@
       </div>
       <div class="hint hint-error" id="bgError" hidden></div>
       <div class="hint" data-i18n="hintBackground"></div>
-    </section>
-
-    <!-- 8. Язык -->
-    <section class="section">
-      <div class="section-title" data-i18n="sectionLanguage"></div>
-      <div class="row">
-        <label class="label" for="language" data-i18n="labelLanguage"></label>
-        <select id="language" class="control">
-          <option value="ru">Русский</option>
-          <option value="en">English</option>
-        </select>
-      </div>
-      <div class="hint" data-i18n="hintLanguage"></div>
     </section>
 
     <!-- 9. Помощь -->
