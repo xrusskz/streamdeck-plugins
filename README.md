@@ -20,7 +20,7 @@
 #
 | **FPS Display** |
 |---|
-| ![FPS Display](fps-display/images/image.png) |
+| ![FPS Display](fps-display/images/12-19-2026_2027.png) |
 
 | Что делает | Платформа | Папка |
 |---|---|---|
