@@ -3,7 +3,7 @@
 	"SDKVersion": 3,
 	"UUID": "com.bubuka.statuswot",
 	"Name": "StatusWoT",
-	"Version": "1.1.1.0",
+	"Version": "1.1.2.0",
 	"Author": "Bubuka",
 	"URL": "https://github.com/xrusskz/streamdeck-plugins",
 	"Description": "Shows the number of players online on World of Tanks servers (RU1-RU9, EU1-EU5, NA, ASIA) on a Stream Deck key. Four lines: the native title, a caption, the player count and the “players” label, each with its own font, size, colour and vertical position. Colour-coded player-count thresholds (green over 30000, yellow over 20000, orange over 10000, red under 10000), custom background, RU/EN interface. Data source: wgstatus.com. Requires Node.js version 24 or higher. Requires Stream Deck version 7.1 or higher.",

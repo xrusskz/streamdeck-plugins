@@ -53,21 +53,21 @@ const DEFAULTS = {
 	nameFontFamily: 'Segoe UI',
 	nameFontSize: 26,
 	nameColor: '#e6edf5',
-	nameY: 29,
+	nameY: 20,
 
 	// третья строка — число игроков (показывается всегда)
 	valueFontFamily: 'Segoe UI',
 	valueFontSize: 56,
 	colorize: true,
-	valueY: 61,
+	valueY: 60,
 
 	// четвёртая строка — подпись «игроков» (скрывается чекбоксом)
 	showUnit: true,
 	unitText: '',
 	unitFontFamily: 'Segoe UI',
-	unitFontSize: 22,
+	unitFontSize: 24,
 	unitColor: '#93a1b5',
-	unitY: 116,
+	unitY: 104,
 
 	background: '',
 	thresholds: { green: 30000, yellow: 20000, orange: 10000 },
@@ -399,8 +399,11 @@ function normalize(raw) {
 	const nameFontSize = clampInt(source.nameFontSize, LIMITS.fontSize.min, LIMITS.fontSize.max, DEFAULTS.nameFontSize);
 	const valueFontSize = clampInt(source.valueFontSize, LIMITS.fontSize.min, LIMITS.fontSize.max, DEFAULTS.valueFontSize);
 
-	// Старые настройки хранят только valign — переводим в координаты строк.
-	const legacy = legacyPositions(source, nameFontSize, valueFontSize);
+	// Старые настройки с valign — переводим в координаты строк; без valign —
+	// новые значения по умолчанию.
+	const legacy = LEGACY_VALIGNS.includes(source.valign)
+		? legacyPositions(source, nameFontSize, valueFontSize)
+		: { nameY: DEFAULTS.nameY, valueY: DEFAULTS.valueY };
 
 	return {
 		server: findServer(source.server).id,

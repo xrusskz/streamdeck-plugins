@@ -71,7 +71,7 @@ const FONTS = ['Segoe UI', 'Arial', 'Tahoma', 'Verdana', 'Trebuchet MS', 'Calibr
 const DEFAULT_FONT_FAMILY = 'Segoe UI';
 const DEFAULT_NAME_FONT_SIZE = 26;
 const DEFAULT_VALUE_FONT_SIZE = 56;
-const DEFAULT_UNIT_FONT_SIZE = 22;
+const DEFAULT_UNIT_FONT_SIZE = 24;
 const FONT_SIZE_MIN = 12;
 const FONT_SIZE_MAX = 120; // клавиша 144x144: больше просто не влезет
 
@@ -126,11 +126,11 @@ const KEY_SIZE = 144;
 const POSITION_MIN = 0;
 const POSITION_MAX = KEY_SIZE;
 
-// Значения по умолчанию для строк (при размерах шрифта по умолчанию):
-// надпись 26 px, число 56 px, подпись 22 px, промежуток 6 px, блок по центру.
-const DEFAULT_NAME_Y = 29;
-const DEFAULT_VALUE_Y = 61;
-const DEFAULT_UNIT_Y = 116;
+// Значения по умолчанию для строк: надпись 26 px @ Y 20, число 56 px @ Y 60,
+// подпись 24 px @ Y 104; промежуток 6 px, блок по центру.
+const DEFAULT_NAME_Y = 20;
+const DEFAULT_VALUE_Y = 60;
+const DEFAULT_UNIT_Y = 104;
 
 // Прежняя раскладка (до появления координат): обе строки шли одним блоком,
 // который прижимался к верху, центру или низу. Нужна, чтобы уже настроенные
@@ -235,12 +235,15 @@ function normalizeSettings(raw, fallbackLanguage) {
 	const valueFontSize = clampInt(source.valueFontSize, FONT_SIZE_MIN, FONT_SIZE_MAX, DEFAULT_VALUE_FONT_SIZE);
 	const unitFontSize = clampInt(source.unitFontSize, FONT_SIZE_MIN, FONT_SIZE_MAX, DEFAULT_UNIT_FONT_SIZE);
 
-	// Если координат ещё нет, получаем их из прежней раскладки по valign.
-	const legacy = legacyPositions({
-		valign: source.valign,
-		nameFontSize,
-		valueFontSize
-	});
+	// Если в старых настройках есть valign, а координат ещё нет — переводим
+	// раскладку top/middle/bottom в nameY/valueY. Иначе — новые значения по умолчанию.
+	const legacy = LEGACY_VALIGNS.includes(source.valign)
+		? legacyPositions({
+			valign: source.valign,
+			nameFontSize,
+			valueFontSize
+		})
+		: { nameY: DEFAULT_NAME_Y, valueY: DEFAULT_VALUE_Y };
 
 	return {
 		server: server.id,
