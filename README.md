@@ -63,10 +63,10 @@ npm run pack           # dist/<uuid>.streamDeckPlugin
 |---|---|---|
 | ![Обзор](wot-ping/images/gallery-1.png) | ![Пороги](wot-ping/images/gallery-2.png) | ![Настройки](wot-ping/images/gallery-3.png) |
 
-- `gallery-1.png` — устройство с 14 серверами (также используется как thumbnail);
-- `gallery-2.png` — четыре уровня порогов: 45 / 90 / 140 мс и выше;
-- `gallery-3.png` — property inspector и примеры кастомных клавиш;
-- `icon-288.png` — иконка карточки продукта.
+- устройство с 14 серверами (также используется как thumbnail);
+- четыре уровня порогов: 45 / 90 / 140 мс и выше;
+- property inspector и примеры кастомных клавиш;
+- иконка карточки продукта.
 
 **StatusWoT** (`status-wot/images/`):
 
@@ -74,13 +74,13 @@ npm run pack           # dist/<uuid>.streamDeckPlugin
 |---|---|---|
 | ![Обзор](status-wot/images/gallery-1.png) | ![Состояния](status-wot/images/gallery-2.png) | ![Настройки](status-wot/images/gallery-3.png) |
 
-- `gallery-1.png` — Stream Deck с 15 клавишами: RU1–RU9, EU1–EU5, ASIA (также
+- Stream Deck с 15 клавишами: RU1–RU9, EU1–EU5, ASIA (также
   используется как thumbnail);
-- `gallery-2.png` — «Цвета и пороги»: зелёный > 30 000, жёлтый > 20 000,
+- «Цвета и пороги»: зелёный > 30 000, жёлтый > 20 000,
   оранжевый > 10 000, красный < 10 000 игроков;
-- `gallery-3.png` — property inspector и примеры оформления клавиш;
-- `icon-288.png` — иконка карточки продукта;
-- `hero.png` — шапка README.
+- — property inspector и примеры оформления клавиш;
+-  — иконка карточки продукта;
+- шапка README.
 
 Фон галереи и шапки StatusWoT прозрачный (PNG с альфа-каналом): заголовки
 `#00B8D4`, названия, подсказки и примечания — серый `#748295`, поэтому
@@ -96,6 +96,7 @@ wot-ping/                            # один плагин — одна пап
 ├─ images/                           # hero.jpg, скриншоты и изображения Marketplace
 ├─ rollup.config.mjs
 └─ package.json
+
 status-wot/                          # второй плагин — по той же схеме
 ├─ src/
 ├─ com.bubuka.statuswot.sdPlugin/
