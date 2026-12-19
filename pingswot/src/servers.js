@@ -47,7 +47,7 @@ const DEFAULT_LANGUAGE = 'en';
 const FONTS = ['Segoe UI', 'Arial', 'Tahoma', 'Verdana', 'Trebuchet MS', 'Calibri', 'Consolas'];
 const DEFAULT_FONT_FAMILY = 'Segoe UI';
 const DEFAULT_NAME_FONT_SIZE = 26;
-const DEFAULT_PING_FONT_SIZE = 56;
+const DEFAULT_PING_FONT_SIZE = 54;
 const DEFAULT_PLAYERS_FONT_SIZE = 24;
 const FONT_SIZE_MIN = 12;
 const FONT_SIZE_MAX = 120; // клавиша 144x144: больше просто не влезет
@@ -103,9 +103,9 @@ const LINE_Y_MIN = 0;
 const LINE_Y_MAX = 144;
 const DEFAULT_LINE_Y = null;
 // Значения по умолчанию для новых клавиш (пустое поле в настройках — авто).
-const DEFAULT_NAME_Y = 27;
-const DEFAULT_PING_Y = 74;
-const DEFAULT_PLAYERS_Y = 117;
+const DEFAULT_NAME_Y = 12;
+const DEFAULT_PING_Y = 39;
+const DEFAULT_PLAYERS_Y = 102;
 
 // Фон клавиши: картинка выбирается в property inspector и лежит в настройках
 // как data-URI, плагин сам рисует её в картинке клавиши.

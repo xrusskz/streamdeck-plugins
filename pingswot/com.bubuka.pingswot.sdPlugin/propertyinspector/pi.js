@@ -40,7 +40,7 @@ const DEFAULTS = {
 
   // третья строка — пинг (показывается всегда)
   pingFontFamily: 'Segoe UI',
-  pingFontSize: 56,
+  pingFontSize: 54,
   showUnit: true,
   colorize: true,
 
@@ -50,9 +50,9 @@ const DEFAULTS = {
   playersColor: '#8fd3ff',
 
   // положение строк по вертикали: px от верха клавиши; null — авто
-  nameY: 27,
-  pingY: 74,
-  playersY: 117,
+  nameY: 12,
+  pingY: 39,
+  playersY: 102,
 
   background: '',
   thresholds: { green: 45, yellow: 90, orange: 140 },
