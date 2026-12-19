@@ -32,100 +32,135 @@
       <div class="hint" data-i18n="hintInterval"></div>
     </section>
 
-    <!-- 3. Первая строка -->
+    <!-- 3. Первая строка: сервер -->
     <section class="section">
-      <div class="section-title" data-i18n="sectionTitle"></div>
-      <div class="hint" data-i18n="titleInfo"></div>
-    </section>
-
-    <!-- 4. Вторая строка: надпись -->
-    <section class="section">
-      <div class="section-title" data-i18n="sectionName"></div>
+      <div class="section-title" data-i18n="sectionLine1"></div>
       <div class="row check">
-        <input id="showName" type="checkbox" checked />
-        <label class="check-label" for="showName" data-i18n="labelShowName"></label>
+        <input id="showLine1" type="checkbox" checked />
+        <label class="check-label" for="showLine1" data-i18n="labelShowLine"></label>
       </div>
-      <div id="nameOnly">
+      <div id="line1Body">
         <div class="row">
-          <label class="label" for="nameText" data-i18n="labelNameText"></label>
-          <input id="nameText" class="control" type="text" maxlength="40" />
+          <label class="label" for="line1Text" data-i18n="labelText"></label>
+          <input id="line1Text" class="control" type="text" maxlength="40" />
         </div>
         <div class="row">
-          <label class="label" for="nameFontFamily" data-i18n="labelFont"></label>
-          <select id="nameFontFamily" class="control"></select>
+          <label class="label" for="line1Font" data-i18n="labelFont"></label>
+          <select id="line1Font" class="control"></select>
         </div>
         <div class="row">
-          <label class="label" for="nameFontSize" data-i18n="labelSize"></label>
+          <label class="label" for="line1Size" data-i18n="labelSize"></label>
           <div class="control inline">
-            <input id="nameFontSize" type="number" min="12" max="120" step="1" value="26" />
+            <input id="line1Size" type="number" min="12" max="120" step="1" value="26" />
             <span class="unit" data-i18n="unitPx"></span>
           </div>
         </div>
         <div class="row">
-          <label class="label" for="nameColor" data-i18n="labelNameColor"></label>
-          <div class="control inline">
-            <input id="nameColor" type="color" value="#e6edf5" />
+          <label class="label" for="line1Y" data-i18n="labelPosition"></label>
+          <div class="control inline stepper">
+            <button type="button" class="step-btn" data-stepper="line1Y" data-dir="-1" title="0" aria-label="up">&#9650;</button>
+            <input id="line1Y" type="number" min="0" max="144" step="1" value="8" />
+            <button type="button" class="step-btn" data-stepper="line1Y" data-dir="1" title="144" aria-label="down">&#9660;</button>
+            <span class="unit" data-i18n="unitPxShort"></span>
           </div>
         </div>
-        <div class="hint" data-i18n="hintName"></div>
+        <div class="row">
+          <label class="label" for="line1Color" data-i18n="labelColor"></label>
+          <div class="control inline">
+            <input id="line1Color" type="color" value="#e6edf5" />
+          </div>
+        </div>
+        <div class="hint" data-i18n="hintLine1"></div>
+        <div class="hint" data-i18n="hintPosition"></div>
       </div>
     </section>
 
-    <!-- 5. Третья строка: пинг -->
+    <!-- 4. Вторая строка: пинг -->
     <section class="section">
-      <div class="section-title" data-i18n="sectionPing"></div>
-      <div id="pingOnly">
+      <div class="section-title" data-i18n="sectionLine2"></div>
+      <div id="line2Body">
         <div class="row">
-          <label class="label" for="pingFontFamily" data-i18n="labelFont"></label>
-          <select id="pingFontFamily" class="control"></select>
+          <label class="label" for="line2Text" data-i18n="labelText"></label>
+          <input id="line2Text" class="control" type="text" maxlength="40" />
         </div>
         <div class="row">
-          <label class="label" for="pingFontSize" data-i18n="labelSize"></label>
+          <label class="label" for="line2Font" data-i18n="labelFont"></label>
+          <select id="line2Font" class="control"></select>
+        </div>
+        <div class="row">
+          <label class="label" for="line2Size" data-i18n="labelSize"></label>
           <div class="control inline">
-            <input id="pingFontSize" type="number" min="12" max="120" step="1" value="70" />
+            <input id="line2Size" type="number" min="12" max="120" step="1" value="70" />
             <span class="unit" data-i18n="unitPx"></span>
           </div>
         </div>
-        <div class="row check">
-          <input id="showUnit" type="checkbox" checked />
-          <label class="check-label" for="showUnit" data-i18n="labelUnit"></label>
+        <div class="row">
+          <label class="label" for="line2Y" data-i18n="labelPosition"></label>
+          <div class="control inline stepper">
+            <button type="button" class="step-btn" data-stepper="line2Y" data-dir="-1" title="0" aria-label="up">&#9650;</button>
+            <input id="line2Y" type="number" min="0" max="144" step="1" value="44" />
+            <button type="button" class="step-btn" data-stepper="line2Y" data-dir="1" title="144" aria-label="down">&#9660;</button>
+            <span class="unit" data-i18n="unitPxShort"></span>
+          </div>
         </div>
         <div class="row check">
           <input id="colorize" type="checkbox" checked />
           <label class="check-label" for="colorize" data-i18n="labelColorize"></label>
         </div>
         <div class="row" id="valueColorRow">
-          <label class="label" for="valueColor" data-i18n="labelValueColor"></label>
+          <label class="label" for="valueColor" data-i18n="labelColor"></label>
           <div class="control inline">
             <input id="valueColor" type="color" value="#e6edf5" />
           </div>
         </div>
-        <div class="hint" data-i18n="hintPing"></div>
+        <div class="hint" data-i18n="hintLine2"></div>
         <div class="hint" data-i18n="hintColorize"></div>
       </div>
     </section>
 
-    <!-- 6. Положение по вертикали -->
+    <!-- 5. Третья строка: единица «мс» -->
     <section class="section">
-      <div class="section-title" data-i18n="sectionPosition"></div>
-      <div class="row">
-        <label class="label" for="nameY" data-i18n="labelNameY"></label>
-        <div class="control inline">
-          <input id="nameY" type="number" min="0" max="144" step="1" value="32" />
-          <span class="unit" data-i18n="unitPxShort"></span>
-        </div>
+      <div class="section-title" data-i18n="sectionLine3"></div>
+      <div class="row check">
+        <input id="showLine3" type="checkbox" checked />
+        <label class="check-label" for="showLine3" data-i18n="labelShowLine"></label>
       </div>
-      <div class="row">
-        <label class="label" for="pingY" data-i18n="labelPingY"></label>
-        <div class="control inline">
-          <input id="pingY" type="number" min="0" max="144" step="1" value="64" />
-          <span class="unit" data-i18n="unitPxShort"></span>
+      <div id="line3Body">
+        <div class="row">
+          <label class="label" for="line3Text" data-i18n="labelText"></label>
+          <input id="line3Text" class="control" type="text" maxlength="40" />
         </div>
+        <div class="row">
+          <label class="label" for="line3Font" data-i18n="labelFont"></label>
+          <select id="line3Font" class="control"></select>
+        </div>
+        <div class="row">
+          <label class="label" for="line3Size" data-i18n="labelSize"></label>
+          <div class="control inline">
+            <input id="line3Size" type="number" min="12" max="120" step="1" value="24" />
+            <span class="unit" data-i18n="unitPx"></span>
+          </div>
+        </div>
+        <div class="row">
+          <label class="label" for="line3Y" data-i18n="labelPosition"></label>
+          <div class="control inline stepper">
+            <button type="button" class="step-btn" data-stepper="line3Y" data-dir="-1" title="0" aria-label="up">&#9650;</button>
+            <input id="line3Y" type="number" min="0" max="144" step="1" value="116" />
+            <button type="button" class="step-btn" data-stepper="line3Y" data-dir="1" title="144" aria-label="down">&#9660;</button>
+            <span class="unit" data-i18n="unitPxShort"></span>
+          </div>
+        </div>
+        <div class="row">
+          <label class="label" for="line3Color" data-i18n="labelColor"></label>
+          <div class="control inline">
+            <input id="line3Color" type="color" value="#93a1b5" />
+          </div>
+        </div>
+        <div class="hint" data-i18n="hintLine3"></div>
       </div>
-      <div class="hint" data-i18n="hintPosition"></div>
     </section>
 
-    <!-- 7. Цвета и пороги -->
+    <!-- 6. Цвета и пороги -->
     <section class="section" id="colorsSection">
       <div class="section-title" data-i18n="sectionColors"></div>
 
@@ -168,7 +203,7 @@
       <div class="hint" data-i18n="hintColors"></div>
     </section>
 
-    <!-- 8. Фон клавиши -->
+    <!-- 7. Фон клавиши -->
     <section class="section" id="backgroundSection">
       <div class="section-title" data-i18n="sectionBackground"></div>
       <div class="bg-row">
@@ -187,7 +222,7 @@
       <div class="hint" data-i18n="hintBackground"></div>
     </section>
 
-    <!-- 9. Язык -->
+    <!-- 8. Язык -->
     <section class="section">
       <div class="section-title" data-i18n="sectionLanguage"></div>
       <div class="row">
@@ -200,7 +235,7 @@
       <div class="hint" data-i18n="hintLanguage"></div>
     </section>
 
-    <!-- 10. Помощь -->
+    <!-- 9. Помощь -->
     <details class="help">
       <summary data-i18n="helpTitle"></summary>
       <div class="help-body" id="helpBody"></div>

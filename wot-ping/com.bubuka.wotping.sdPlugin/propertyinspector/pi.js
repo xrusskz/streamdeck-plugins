@@ -3,7 +3,7 @@
   Property inspector плагина WoT Ping.
 
   ВАЖНО: список серверов, шрифты и значения по умолчанию продублированы
-  из bin/servers.js: инспектор работает в браузере и не может require()
+  из src/servers.js: инспектор работает в браузере и не может require()
   файлы плагина. При изменении правьте оба файла.
 */
 
@@ -26,12 +26,12 @@ const SERVERS = [
 
 const FONTS = ['Segoe UI', 'Arial', 'Tahoma', 'Verdana', 'Trebuchet MS', 'Calibri', 'Consolas'];
 
-// Настройки до 3.2 хранили одно выравнивание на обе строки — по нему считаем
-// стартовые Y (как и в src/servers.js).
+// Старые имена полей (до 3.3) → новые: name* — строка 1, ping* — строка 2,
+// showUnit/colors.unit — строка 3. Плюс выравнивание top/middle/bottom → Y.
 const LEGACY_VALIGN_Y = {
-  top: { nameY: 8, pingY: 40 },
-  middle: { nameY: 32, pingY: 64 },
-  bottom: { nameY: 55, pingY: 87 }
+  top: { line1Y: 8, line2Y: 40 },
+  middle: { line1Y: 32, line2Y: 64 },
+  bottom: { line1Y: 55, line2Y: 87 }
 };
 
 const DEFAULTS = {
@@ -39,22 +39,28 @@ const DEFAULTS = {
   interval: 1,
   language: 'en',
 
-  // вторая строка — надпись (по умолчанию имя сервера)
-  showName: true,
-  nameText: '',
-  nameFontFamily: 'Segoe UI',
-  nameFontSize: 26,
-  nameColor: '#e6edf5',
+  // строка 1 — сервер
+  showLine1: true,
+  line1Text: '',
+  line1Font: 'Segoe UI',
+  line1Size: 26,
+  line1Y: 8,
+  line1Color: '#e6edf5',
 
-  // третья строка — пинг (показывается всегда)
-  pingFontFamily: 'Segoe UI',
-  pingFontSize: 70,
-  showUnit: true,
+  // строка 2 — пинг (показывается всегда)
+  line2Text: '',
+  line2Font: 'Segoe UI',
+  line2Size: 70,
+  line2Y: 44,
   colorize: true,
 
-  // положение по вертикали: Y верхнего края строки, px от верха клавиши
-  nameY: 32,
-  pingY: 64,
+  // строка 3 — «мс»
+  showLine3: true,
+  line3Text: '',
+  line3Font: 'Segoe UI',
+  line3Size: 24,
+  line3Y: 116,
+  line3Color: '#93a1b5',
 
   background: '',
   thresholds: { green: 45, yellow: 90, orange: 140 },
@@ -63,7 +69,6 @@ const DEFAULTS = {
     yellow: '#f2ce3c',
     orange: '#f79a2b',
     red: '#ff5252',
-    unit: '#93a1b5',
     value: '#e6edf5'
   }
 };
@@ -75,7 +80,7 @@ const LIMITS = {
   threshold: { min: 1, max: 6000 }
 };
 
-const NAME_TEXT_MAX = 40;
+const LINE_TEXT_MAX = 40;
 
 const COLOR_RE = /^#[0-9a-f]{6}$/i;
 
@@ -91,27 +96,26 @@ const I18N = {
     labelInterval: 'Период',
     unitSec: 'сек',
     hintInterval: 'Как часто обновлять пинг: 1–99 секунд. По умолчанию 1 секунда.',
-    sectionTitle: 'Первая строка',
-    titleInfo: 'Штатный заголовок клавиши (Title). По умолчанию выключен — включается галочкой «Title» в приложении Stream Deck, там же задаются его шрифт, размер и цвет. Если вторая строка показывает имя сервера, заголовок остаётся пустым, чтобы имя не дублировалось; впишите свой текст во вторую строку, если нужны обе.',
-    sectionName: 'Вторая строка — надпись',
-    labelNameText: 'Текст',
-    labelNameColor: 'Цвет',
-    labelShowName: 'Показывать строку',
-    hintName: 'Пустое поле — выводится имя выбранного сервера. Можно вписать свой текст (до 40 символов).',
-    sectionPing: 'Третья строка — пинг',
-    sectionPosition: 'Положение по вертикали',
-    labelNameY: 'Вторая строка',
-    labelPingY: 'Третья строка',
-    unitPxShort: 'px',
-    hintPosition: 'Верхний край строки в пикселях от верха клавиши: 0 — самый верх, 144 — самый низ. У каждой строки своё значение, по горизонтали текст всегда по центру. Первая строка — штатный заголовок, его место задаётся в приложении Stream Deck.',
+    sectionLine1: 'Первая строка — сервер',
+    sectionLine2: 'Вторая строка — пинг',
+    sectionLine3: 'Третья строка — единица «мс»',
+    labelShowLine: 'Отображать',
+    labelText: 'Надпись',
     labelFont: 'Шрифт',
     labelSize: 'Размер',
+    labelPosition: 'Положение',
+    labelColor: 'Цвет',
     unitPx: 'px',
-    labelUnit: 'Показывать «мс»',
+    unitPxShort: 'px',
     labelColorize: 'Окрашивать по порогам',
-    labelValueColor: 'Цвет цифр',
-    hintPing: 'Шрифт и размер цифр пинга. Слишком широкий текст подгоняется по ширине клавиши.',
-    hintColorize: 'Снимите галочку, чтобы все цифры были одного цвета. «Недоступен» всегда красный.',
+    phServer: '(имя сервера)',
+    phPing: '(пинг)',
+    phUnit: '(мс)',
+    hintLine1: 'Пусто — выводится имя выбранного сервера. Можно вписать свой текст (до 40 символов).',
+    hintLine2: 'Пусто — выводится значение пинга. Можно вписать свою надпись (до 40 символов).',
+    hintLine3: 'Пусто — выводится «мс» на русском или «ms» на английском. Можно вписать свой текст.',
+    hintPosition: 'Положение — верхний край строки в пикселях от верха клавиши: 0 — самый верх, 144 — самый низ. Стрелки сдвигают строку на 1 px, число можно вписать. По горизонтали текст всегда по центру.',
+    hintColorize: 'Снимите галочку, чтобы цифры пинга были одного цвета. «Недоступен» всегда красный.',
     sectionColors: 'Цвета и пороги',
     levelGreen: 'Зелёный',
     levelYellow: 'Жёлтый',
@@ -126,19 +130,18 @@ const I18N = {
     bgPick: 'Выбрать картинку…',
     bgClear: 'Убрать фон',
     bgErrorRead: 'Не удалось прочитать файл как картинку.',
-    hintBackground: 'Картинки: PNG, JPEG, WEBP, BMP, GIF, SVG — файл подгоняется под клавишу и перекодируется, хранится в настройках. Плагин рисует фон сам, поэтому цифры всегда поверх. Файл можно перетащить на превью. Важно: свою картинку, поставленную на клавишу в Stream Deck, нужно убрать — она перекрывает картинку плагина.',
+    hintBackground: 'Картинки: PNG, JPEG, WEBP, BMP, GIF, SVG — файл подгоняется под клавишу и перекодируется, хранится в настройках. Плагин рисует фон сам, поэтому текст всегда поверх. Файл можно перетащить на превью. Важно: свою картинку, поставленную на клавишу в Stream Deck, нужно убрать — она перекрывает картинку плагина.',
     sectionLanguage: 'Язык',
     labelLanguage: 'Язык',
-    hintLanguage: 'Язык подписей в этом окне и надписи «недоступен» на клавише.',
+    hintLanguage: 'Язык подписей в этом окне, надписи «недоступен» и единицы «мс» на клавише.',
     helpTitle: 'Помощь',
     helpBody:
       '<ul>' +
       '<li>Пинг измеряется ICMP-запросом (ping.exe) до логин-сервера выбранного кластера.</li>' +
       '<li>Клавиша обновляется по таймеру; нажатие на клавишу обновляет пинг сразу.</li>' +
       '<li>«Недоступен» — сервер не ответил за 1 секунду или имя не разрешилось в DNS.</li>' +
-      '<li>Цвет цифр зависит от порогов из раздела «Цвета и пороги».</li>' +
-      '<li>Первая строка — штатный заголовок Stream Deck; он выключен по умолчанию, шрифт заголовка настраивается в приложении.</li>' +
-      '<li>Вторую и третью строки рисует плагин в картинке клавиши, поэтому своя картинка на клавише их скроет — уберите её или задайте фон в настройках плагина.</li>' +
+      '<li>Цвет цифр пинга зависит от порогов из раздела «Цвета и пороги».</li>' +
+      '<li>Все три строки рисует плагин в картинке клавиши: у каждой свой шрифт, размер, цвет и положение. Своя картинка на клавише их скроет — уберите её или задайте фон в настройках плагина.</li>' +
       '</ul>'
   },
   en: {
@@ -148,27 +151,26 @@ const I18N = {
     labelInterval: 'Interval',
     unitSec: 'sec',
     hintInterval: 'How often to refresh the ping: 1–99 seconds. Default is 1 second.',
-    sectionTitle: 'First line',
-    titleInfo: 'The native key title (Title). It is off by default — enable it with the “Title” checkbox in the Stream Deck app, where its font, size and colour are also configured. While the second line shows the server name, the title stays empty so the name is not duplicated; type your own text in the second line if you want both.',
-    sectionName: 'Second line — caption',
-    labelNameText: 'Text',
-    labelNameColor: 'Colour',
-    labelShowName: 'Show the line',
-    hintName: 'Leave empty to show the selected server name. You can type your own text (up to 40 characters).',
-    sectionPing: 'Third line — ping',
-    sectionPosition: 'Vertical position',
-    labelNameY: 'Second line',
-    labelPingY: 'Third line',
-    unitPxShort: 'px',
-    hintPosition: 'Top edge of the line in pixels from the top of the key: 0 is the very top, 144 is the very bottom. Each line has its own value; horizontally the text is always centred. The first line is the native title, its position is set in the Stream Deck app.',
+    sectionLine1: 'First line — server',
+    sectionLine2: 'Second line — ping',
+    sectionLine3: 'Third line — “ms” unit',
+    labelShowLine: 'Show',
+    labelText: 'Text',
     labelFont: 'Font',
     labelSize: 'Size',
+    labelPosition: 'Position',
+    labelColor: 'Colour',
     unitPx: 'px',
-    labelUnit: 'Show “ms”',
+    unitPxShort: 'px',
     labelColorize: 'Colour by thresholds',
-    labelValueColor: 'Digit colour',
-    hintPing: 'Font and size of the ping digits. Text that is too wide is scaled to fit the key.',
-    hintColorize: 'Clear the checkbox to use one colour for all digits. “Unavailable” is always red.',
+    phServer: '(server name)',
+    phPing: '(ping)',
+    phUnit: '(ms)',
+    hintLine1: 'Leave empty to show the selected server name. You can type your own text (up to 40 characters).',
+    hintLine2: 'Leave empty to show the ping value. You can type your own text (up to 40 characters).',
+    hintLine3: 'Leave empty to show “ms” in English or “мс” in Russian. You can type your own text.',
+    hintPosition: 'Position is the top edge of the line in pixels from the top of the key: 0 is the very top, 144 is the very bottom. The arrows move the line by 1 px, you can also type a number. Horizontally the text is always centred.',
+    hintColorize: 'Clear the checkbox to use one colour for the ping digits. “Unavailable” is always red.',
     sectionColors: 'Colours and thresholds',
     levelGreen: 'Green',
     levelYellow: 'Yellow',
@@ -183,19 +185,18 @@ const I18N = {
     bgPick: 'Choose image…',
     bgClear: 'Remove background',
     bgErrorRead: 'Could not read the file as an image.',
-    hintBackground: 'Formats: PNG, JPEG, WEBP, BMP, GIF, SVG — the file is scaled to the key, re-encoded and stored in the settings. The plugin draws the background itself, so the digits are always on top. You can also drag a file onto the preview. Important: remove any custom image set on the key in Stream Deck — it overrides the plugin’s image.',
+    hintBackground: 'Formats: PNG, JPEG, WEBP, BMP, GIF, SVG — the file is scaled to the key, re-encoded and stored in the settings. The plugin draws the background itself, so the text is always on top. You can also drag a file onto the preview. Important: remove any custom image set on the key in Stream Deck — it overrides the plugin’s image.',
     sectionLanguage: 'Language',
     labelLanguage: 'Language',
-    hintLanguage: 'Language of the labels in this window and of the “unavailable” label on the key.',
+    hintLanguage: 'Language of the labels in this window, of the “unavailable” label and of the “ms” unit on the key.',
     helpTitle: 'Help',
     helpBody:
       '<ul>' +
       '<li>The ping is measured with an ICMP request (ping.exe) to the login server of the selected cluster.</li>' +
       '<li>The key refreshes on a timer; pressing the key refreshes the ping immediately.</li>' +
       '<li>“Unavailable” means the server did not reply within 1 second or the name could not be resolved in DNS.</li>' +
-      '<li>The colour of the digits depends on the thresholds from the “Colours and thresholds” section.</li>' +
-      '<li>The first line is the native Stream Deck title; it is off by default and its font is configured in the app, not here.</li>' +
-      '<li>The second and third lines are drawn by the plugin into the key image, so a custom image set on the key would hide them — remove it or set the background in the plugin settings.</li>' +
+      '<li>The colour of the ping digits depends on the thresholds from the “Colours and thresholds” section.</li>' +
+      '<li>All three lines are drawn by the plugin into the key image: each has its own font, size, colour and position. A custom image set on the key hides them — remove it or set the background in the plugin settings.</li>' +
       '</ul>'
   }
 };
@@ -204,44 +205,53 @@ let websocket = null;
 let uuid = null;
 let settings = null;
 
+const $ = (id) => document.getElementById(id);
+
 const el = {
-  server: document.getElementById('server'),
-  serverDetail: document.getElementById('serverDetail'),
-  interval: document.getElementById('interval'),
-  showName: document.getElementById('showName'),
-  nameOnly: document.getElementById('nameOnly'),
-  nameText: document.getElementById('nameText'),
-  nameFontFamily: document.getElementById('nameFontFamily'),
-  nameFontSize: document.getElementById('nameFontSize'),
-  nameColor: document.getElementById('nameColor'),
-  pingOnly: document.getElementById('pingOnly'),
-  pingFontFamily: document.getElementById('pingFontFamily'),
-  pingFontSize: document.getElementById('pingFontSize'),
-  nameY: document.getElementById('nameY'),
-  pingY: document.getElementById('pingY'),
-  showUnit: document.getElementById('showUnit'),
-  colorize: document.getElementById('colorize'),
-  valueColor: document.getElementById('valueColor'),
-  valueColorRow: document.getElementById('valueColorRow'),
-  colorsSection: document.getElementById('colorsSection'),
-  bgPreview: document.getElementById('bgPreview'),
-  bgClear: document.getElementById('bgClear'),
-  bgFile: document.getElementById('bgFile'),
-  bgError: document.getElementById('bgError'),
-  language: document.getElementById('language'),
-  colorGreen: document.getElementById('colorGreen'),
-  colorYellow: document.getElementById('colorYellow'),
-  colorOrange: document.getElementById('colorOrange'),
-  colorRed: document.getElementById('colorRed'),
-  thresholdGreen: document.getElementById('thresholdGreen'),
-  thresholdYellow: document.getElementById('thresholdYellow'),
-  thresholdOrange: document.getElementById('thresholdOrange'),
-  redRule: document.getElementById('redRule'),
-  helpBody: document.getElementById('helpBody')
+  server: $('server'),
+  serverDetail: $('serverDetail'),
+  interval: $('interval'),
+  showLine1: $('showLine1'),
+  line1Body: $('line1Body'),
+  line1Text: $('line1Text'),
+  line1Font: $('line1Font'),
+  line1Size: $('line1Size'),
+  line1Y: $('line1Y'),
+  line1Color: $('line1Color'),
+  line2Body: $('line2Body'),
+  line2Text: $('line2Text'),
+  line2Font: $('line2Font'),
+  line2Size: $('line2Size'),
+  line2Y: $('line2Y'),
+  showLine3: $('showLine3'),
+  line3Body: $('line3Body'),
+  line3Text: $('line3Text'),
+  line3Font: $('line3Font'),
+  line3Size: $('line3Size'),
+  line3Y: $('line3Y'),
+  line3Color: $('line3Color'),
+  colorize: $('colorize'),
+  valueColor: $('valueColor'),
+  valueColorRow: $('valueColorRow'),
+  colorsSection: $('colorsSection'),
+  bgPreview: $('bgPreview'),
+  bgClear: $('bgClear'),
+  bgFile: $('bgFile'),
+  bgError: $('bgError'),
+  language: $('language'),
+  colorGreen: $('colorGreen'),
+  colorYellow: $('colorYellow'),
+  colorOrange: $('colorOrange'),
+  colorRed: $('colorRed'),
+  thresholdGreen: $('thresholdGreen'),
+  thresholdYellow: $('thresholdYellow'),
+  thresholdOrange: $('thresholdOrange'),
+  redRule: $('redRule'),
+  helpBody: $('helpBody')
 };
 
 // ---------------------------------------------------------------------------
-// Нормализация (повторяет bin/servers.js)
+// Нормализация (повторяет src/servers.js)
 // ---------------------------------------------------------------------------
 
 function findServer(id) {
@@ -265,9 +275,9 @@ function normalizeBackground(value) {
   return BACKGROUND_RE.test(text) ? text : '';
 }
 
-function normalizeNameText(value) {
+function normalizeLineText(value) {
   const text = typeof value === 'string' ? value : '';
-  return text.replace(/[\r\n\t]+/g, ' ').trim().slice(0, NAME_TEXT_MAX);
+  return text.replace(/[\r\n\t]+/g, ' ').trim().slice(0, LINE_TEXT_MAX);
 }
 
 function normalizeThresholds(raw) {
@@ -283,41 +293,83 @@ function detectLanguage() {
   return lang.startsWith('ru') ? 'ru' : 'en';
 }
 
+function firstDefined(...values) {
+  for (const value of values) {
+    if (value !== undefined && value !== null) return value;
+  }
+  return undefined;
+}
+
 function normalize(raw) {
   const source = raw && typeof raw === 'object' ? raw : {};
   const colors = source.colors && typeof source.colors === 'object' ? source.colors : {};
   const language = source.language === 'ru' || source.language === 'en' ? source.language : DEFAULTS.language;
 
-  // шрифт и размер из настроек версии 1.x переносим в обе нижние строки
-  const legacyFont = FONTS.includes(source.fontFamily) ? source.fontFamily : DEFAULTS.nameFontFamily;
+  // Настройки до 2.0 хранили один общий шрифт и размер: переносим их в строки.
+  const legacyFont = FONTS.includes(source.fontFamily) ? source.fontFamily : 'Segoe UI';
   const hasLegacySize = Number.isFinite(Number(source.fontSize));
   const legacySize = (fallback) => (hasLegacySize
     ? clampInt(source.fontSize, LIMITS.fontSize.min, LIMITS.fontSize.max, fallback)
     : fallback);
 
-  // Старое выравнивание (top/middle/bottom) → стартовые Y для строк
-  const legacyY = LEGACY_VALIGN_Y[source.valign] || LEGACY_VALIGN_Y.middle;
+  // Настройки до 3.2 хранили выравнивание top/middle/bottom на обе строки.
+  const legacyY = LEGACY_VALIGN_Y[source.valign];
+
+  const pickFont = (...values) => {
+    for (const value of values) {
+      if (FONTS.includes(value)) return value;
+    }
+    return legacyFont;
+  };
+  const pos = (value, fallback) => clampInt(value, LIMITS.position.min, LIMITS.position.max, fallback);
+  const pickY = (legacyKey, defaultValue, ...values) => {
+    const explicit = firstDefined(...values);
+    if (explicit !== undefined) return pos(explicit, defaultValue);
+    if (legacyY) return legacyY[legacyKey];
+    return defaultValue;
+  };
 
   return {
     server: findServer(source.server).id,
     interval: clampInt(source.interval, LIMITS.interval.min, LIMITS.interval.max, DEFAULTS.interval),
     language,
 
-    // Настройки версии 1.x хранили один шрифт и размер на всё: переносим их
-    // в обе строки, чтобы уже настроенные клавиши не поменяли вид.
-    showName: typeof source.showName === 'boolean' ? source.showName : DEFAULTS.showName,
-    nameText: normalizeNameText(source.nameText),
-    nameFontFamily: FONTS.includes(source.nameFontFamily) ? source.nameFontFamily : legacyFont,
-    nameFontSize: clampInt(source.nameFontSize, LIMITS.fontSize.min, LIMITS.fontSize.max, legacySize(DEFAULTS.nameFontSize)),
-    nameColor: normalizeColor(source.nameColor, DEFAULTS.nameColor),
+    // строка 1 — сервер
+    showLine1: typeof firstDefined(source.showLine1, source.showName) === 'boolean'
+      ? firstDefined(source.showLine1, source.showName)
+      : DEFAULTS.showLine1,
+    line1Text: normalizeLineText(firstDefined(source.line1Text, source.nameText)),
+    line1Font: pickFont(source.line1Font, source.nameFontFamily),
+    line1Size: clampInt(
+      firstDefined(source.line1Size, source.nameFontSize),
+      LIMITS.fontSize.min,
+      LIMITS.fontSize.max,
+      legacySize(DEFAULTS.line1Size)
+    ),
+    line1Y: pickY('line1Y', DEFAULTS.line1Y, source.line1Y, source.nameY),
+    line1Color: normalizeColor(firstDefined(source.line1Color, source.nameColor), DEFAULTS.line1Color),
 
-    pingFontFamily: FONTS.includes(source.pingFontFamily) ? source.pingFontFamily : legacyFont,
-    pingFontSize: clampInt(source.pingFontSize, LIMITS.fontSize.min, LIMITS.fontSize.max, legacySize(DEFAULTS.pingFontSize)),
-    showUnit: typeof source.showUnit === 'boolean' ? source.showUnit : DEFAULTS.showUnit,
+    // строка 2 — пинг
+    line2Text: normalizeLineText(source.line2Text),
+    line2Font: pickFont(source.line2Font, source.pingFontFamily),
+    line2Size: clampInt(
+      firstDefined(source.line2Size, source.pingFontSize),
+      LIMITS.fontSize.min,
+      LIMITS.fontSize.max,
+      legacySize(DEFAULTS.line2Size)
+    ),
+    line2Y: pickY('line2Y', DEFAULTS.line2Y, source.line2Y, source.pingY),
     colorize: typeof source.colorize === 'boolean' ? source.colorize : DEFAULTS.colorize,
 
-    nameY: clampInt(source.nameY, LIMITS.position.min, LIMITS.position.max, legacyY.nameY),
-    pingY: clampInt(source.pingY, LIMITS.position.min, LIMITS.position.max, legacyY.pingY),
+    // строка 3 — «мс»
+    showLine3: typeof firstDefined(source.showLine3, source.showUnit) === 'boolean'
+      ? firstDefined(source.showLine3, source.showUnit)
+      : DEFAULTS.showLine3,
+    line3Text: normalizeLineText(source.line3Text),
+    line3Font: pickFont(source.line3Font),
+    line3Size: clampInt(source.line3Size, LIMITS.fontSize.min, LIMITS.fontSize.max, DEFAULTS.line3Size),
+    line3Y: pos(source.line3Y, DEFAULTS.line3Y),
+    line3Color: normalizeColor(firstDefined(source.line3Color, colors.unit), DEFAULTS.line3Color),
 
     background: normalizeBackground(source.background),
     thresholds: normalizeThresholds(source.thresholds),
@@ -326,7 +378,6 @@ function normalize(raw) {
       yellow: normalizeColor(colors.yellow, DEFAULTS.colors.yellow),
       orange: normalizeColor(colors.orange, DEFAULTS.colors.orange),
       red: normalizeColor(colors.red, DEFAULTS.colors.red),
-      unit: normalizeColor(colors.unit, DEFAULTS.colors.unit),
       value: normalizeColor(colors.value, DEFAULTS.colors.value)
     }
   };
@@ -348,6 +399,10 @@ function applyStaticText() {
     node.textContent = t(node.getAttribute('data-i18n'));
   });
   el.helpBody.innerHTML = t('helpBody');
+
+  el.line1Text.placeholder = t('phServer');
+  el.line2Text.placeholder = t('phPing');
+  el.line3Text.placeholder = t('phUnit');
 }
 
 function fillServerList() {
@@ -363,7 +418,7 @@ function fillServerList() {
 }
 
 function fillFontList() {
-  [el.nameFontFamily, el.pingFontFamily].forEach((select) => {
+  [el.line1Font, el.line2Font, el.line3Font].forEach((select) => {
     select.innerHTML = '';
     FONTS.forEach((font) => {
       const option = document.createElement('option');
@@ -378,19 +433,28 @@ function syncUi() {
   const language = settings.language;
   el.server.value = settings.server;
   el.interval.value = String(settings.interval);
-  el.showName.checked = settings.showName;
-  el.nameText.value = settings.nameText;
-  el.nameText.placeholder = settings.language === 'en' ? '(server name)' : '(имя сервера)';
-  el.nameFontFamily.value = settings.nameFontFamily;
-  el.nameFontSize.value = String(settings.nameFontSize);
-  el.nameColor.value = settings.nameColor;
-  el.pingFontFamily.value = settings.pingFontFamily;
-  el.pingFontSize.value = String(settings.pingFontSize);
-  el.nameY.value = String(settings.nameY);
-  el.pingY.value = String(settings.pingY);
-  el.showUnit.checked = settings.showUnit;
+
+  el.showLine1.checked = settings.showLine1;
+  el.line1Text.value = settings.line1Text;
+  el.line1Font.value = settings.line1Font;
+  el.line1Size.value = String(settings.line1Size);
+  el.line1Y.value = String(settings.line1Y);
+  el.line1Color.value = settings.line1Color;
+
+  el.line2Text.value = settings.line2Text;
+  el.line2Font.value = settings.line2Font;
+  el.line2Size.value = String(settings.line2Size);
+  el.line2Y.value = String(settings.line2Y);
   el.colorize.checked = settings.colorize;
   el.valueColor.value = settings.colors.value;
+
+  el.showLine3.checked = settings.showLine3;
+  el.line3Text.value = settings.line3Text;
+  el.line3Font.value = settings.line3Font;
+  el.line3Size.value = String(settings.line3Size);
+  el.line3Y.value = String(settings.line3Y);
+  el.line3Color.value = settings.line3Color;
+
   el.language.value = language;
 
   el.colorGreen.value = settings.colors.green;
@@ -421,17 +485,25 @@ function syncBackground() {
   el.bgClear.disabled = !has;
 }
 
-// Какие поля активны: скрытая вторая строка приглушает свои настройки,
+// Какие поля активны: скрытая строка приглушает свои настройки,
 // при включённой окраске по порогам не нужен цвет цифр, при выключенной —
 // цвета уровней и пороги.
 function updateEnabledState() {
-  const showName = settings.showName;
+  const showLine1 = settings.showLine1;
+  const showLine3 = settings.showLine3;
   const colorize = settings.colorize;
 
-  el.nameOnly.classList.toggle('is-disabled', !showName);
-  [el.nameText, el.nameFontFamily, el.nameFontSize, el.nameColor, el.nameY].forEach((input) => {
-    input.disabled = !showName;
+  el.line1Body.classList.toggle('is-disabled', !showLine1);
+  [el.line1Text, el.line1Font, el.line1Size, el.line1Y, el.line1Color].forEach((input) => {
+    input.disabled = !showLine1;
   });
+  setStepsDisabled('line1Y', !showLine1);
+
+  el.line3Body.classList.toggle('is-disabled', !showLine3);
+  [el.line3Text, el.line3Font, el.line3Size, el.line3Y, el.line3Color].forEach((input) => {
+    input.disabled = !showLine3;
+  });
+  setStepsDisabled('line3Y', !showLine3);
 
   el.valueColor.disabled = colorize;
   el.valueColorRow.classList.toggle('is-disabled', colorize);
@@ -479,58 +551,73 @@ function onIntervalChange() {
   save();
 }
 
-function onShowNameChange() {
-  settings.showName = el.showName.checked;
+function onShowLine1Change() {
+  settings.showLine1 = el.showLine1.checked;
   save();
 }
 
-function onNameTextChange() {
-  settings.nameText = normalizeNameText(el.nameText.value);
+function onShowLine3Change() {
+  settings.showLine3 = el.showLine3.checked;
   save();
 }
 
-function onNameFontChange() {
-  settings.nameFontFamily = el.nameFontFamily.value;
-  save();
+// Поля трёх строк строятся одинаково: line{N}{Text,Font,Size,Y,Color}.
+function bindLine(n, colorField) {
+  const text = el[`line${n}Text`];
+  const font = el[`line${n}Font`];
+  const size = el[`line${n}Size`];
+  const y = el[`line${n}Y`];
+  const color = el[`line${n}Color`];
+
+  const onText = () => { settings[`line${n}Text`] = normalizeLineText(text.value); save(); };
+  const onFont = () => { settings[`line${n}Font`] = font.value; save(); };
+  const onSize = () => {
+    settings[`line${n}Size`] = clampInt(size.value, LIMITS.fontSize.min, LIMITS.fontSize.max, settings[`line${n}Size`]);
+    save();
+  };
+  const onY = () => {
+    settings[`line${n}Y`] = clampInt(y.value, LIMITS.position.min, LIMITS.position.max, settings[`line${n}Y`]);
+    save();
+  };
+
+  text.addEventListener('change', onText);
+  text.addEventListener('blur', onText);
+  font.addEventListener('change', onFont);
+  size.addEventListener('change', onSize);
+  size.addEventListener('blur', onSize);
+  y.addEventListener('change', onY);
+  y.addEventListener('blur', onY);
+
+  if (color) {
+    color.addEventListener('change', () => {
+      settings[colorField] = normalizeColor(color.value, settings[colorField]);
+      save();
+    });
+  }
 }
 
-function onNameSizeChange() {
-  settings.nameFontSize = clampInt(el.nameFontSize.value, LIMITS.fontSize.min, LIMITS.fontSize.max, settings.nameFontSize);
-  save();
+// Стрелки ↑/↓ у поля положения приглушаются вместе с полем скрытой строки.
+function setStepsDisabled(fieldId, disabled) {
+  document.querySelectorAll(`.step-btn[data-stepper="${fieldId}"]`).forEach((button) => {
+    button.disabled = disabled;
+  });
 }
 
-function onNameColorChange() {
-  settings.nameColor = normalizeColor(el.nameColor.value, settings.nameColor);
-  save();
-}
+// Стрелки у поля положения: шаг 1 px, вверх — меньше Y, вниз — больше Y.
+function onStepClick(event) {
+  const button = event.currentTarget;
+  const input = el[button.getAttribute('data-stepper')];
+  const dir = Number(button.getAttribute('data-dir')) || 0;
+  if (!input) return;
 
-function onPingFontChange() {
-  settings.pingFontFamily = el.pingFontFamily.value;
-  save();
-}
-
-function onPingSizeChange() {
-  settings.pingFontSize = clampInt(el.pingFontSize.value, LIMITS.fontSize.min, LIMITS.fontSize.max, settings.pingFontSize);
-  save();
-}
-
-function onNameYChange() {
-  settings.nameY = clampInt(el.nameY.value, LIMITS.position.min, LIMITS.position.max, settings.nameY);
-  save();
-}
-
-function onPingYChange() {
-  settings.pingY = clampInt(el.pingY.value, LIMITS.position.min, LIMITS.position.max, settings.pingY);
+  const field = input.id;
+  const current = settings[field];
+  settings[field] = clampInt(current + dir, LIMITS.position.min, LIMITS.position.max, current);
   save();
 }
 
 function onColorizeChange() {
   settings.colorize = el.colorize.checked;
-  save();
-}
-
-function onShowUnitChange() {
-  settings.showUnit = el.showUnit.checked;
   save();
 }
 
@@ -540,7 +627,6 @@ function onColorChange() {
     yellow: normalizeColor(el.colorYellow.value, settings.colors.yellow),
     orange: normalizeColor(el.colorOrange.value, settings.colors.orange),
     red: normalizeColor(el.colorRed.value, settings.colors.red),
-    unit: settings.colors.unit,
     value: normalizeColor(el.valueColor.value, settings.colors.value)
   };
   save();
@@ -845,21 +931,11 @@ syncUi();
 el.server.addEventListener('change', onServerChange);
 el.interval.addEventListener('change', onIntervalChange);
 el.interval.addEventListener('blur', onIntervalChange);
-el.showName.addEventListener('change', onShowNameChange);
-el.nameText.addEventListener('change', onNameTextChange);
-el.nameText.addEventListener('blur', onNameTextChange);
-el.nameFontFamily.addEventListener('change', onNameFontChange);
-el.nameFontSize.addEventListener('change', onNameSizeChange);
-el.nameFontSize.addEventListener('blur', onNameSizeChange);
-el.nameColor.addEventListener('change', onNameColorChange);
-el.pingFontFamily.addEventListener('change', onPingFontChange);
-el.pingFontSize.addEventListener('change', onPingSizeChange);
-el.pingFontSize.addEventListener('blur', onPingSizeChange);
-el.nameY.addEventListener('change', onNameYChange);
-el.nameY.addEventListener('blur', onNameYChange);
-el.pingY.addEventListener('change', onPingYChange);
-el.pingY.addEventListener('blur', onPingYChange);
-el.showUnit.addEventListener('change', onShowUnitChange);
+el.showLine1.addEventListener('change', onShowLine1Change);
+el.showLine3.addEventListener('change', onShowLine3Change);
+bindLine(1, 'line1Color');
+bindLine(2);
+bindLine(3, 'line3Color');
 el.colorize.addEventListener('change', onColorizeChange);
 el.language.addEventListener('change', onLanguageChange);
 el.bgFile.addEventListener('change', onBgFileChange);
@@ -867,6 +943,9 @@ el.bgClear.addEventListener('click', onBgClear);
 el.bgPreview.addEventListener('dragover', onBgDragOver);
 el.bgPreview.addEventListener('dragleave', onBgDragLeave);
 el.bgPreview.addEventListener('drop', onBgDrop);
+document.querySelectorAll('.step-btn').forEach((button) => {
+  button.addEventListener('click', onStepClick);
+});
 [el.colorGreen, el.colorYellow, el.colorOrange, el.colorRed, el.valueColor].forEach((input) => {
   input.addEventListener('change', onColorChange);
 });

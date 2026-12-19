@@ -1,25 +1,24 @@
 /*
   WoT Ping — плагин Stream Deck (SDK 3, @elgato/streamdeck).
 
-  Клавиша состоит из трёх строк:
-    1. Штатный заголовок (Title) — по умолчанию выключен в манифесте.
-    2. Надпись: по умолчанию имя выбранного сервера, свой шрифт/размер/цвет;
-       скрывается чекбоксом.
-    3. Пинг: свой шрифт и размер, окраска по порогам; показывается всегда.
+  Клавиша состоит из трёх строк, все три рисует плагин в картинке ключа:
+    1. Сервер (имя выбранного кластера или своя надпись) — скрывается чекбоксом.
+    2. Пинг — значение с окраской по порогам, показывается всегда.
+    3. Единица «мс» / «ms» (или своя надпись) — скрывается чекбоксом.
 
-  Обе нижние строки плагин рисует в картинке клавиши (SVG data-URI) и ставит
-  каждую по своему Y в пикселях (0..144). Пинг измеряется ICMP через штатный
-  ping.exe Windows.
+  У каждой строки свой шрифт, размер, цвет и своё положение по вертикали (Y
+  верхнего края в пикселях, 0..144). Пинг измеряется ICMP через штатный ping.exe
+  Windows.
 */
 
 import streamDeck from '@elgato/streamdeck';
 
 import { getServer, normalizeSettings } from './servers.js';
 import { pingHost } from './ping.js';
-import { buildSvg, buildTitle, svgDataUri } from './key.js';
+import { buildSvg, svgDataUri } from './key.js';
 import { readImageFile } from './background.js';
 
-/** @type {Map<string, {settings: object, timer: NodeJS.Timeout|null, busy: boolean, last: {ok: boolean, ms: number|null}|null, removed: boolean, title: string|null}>} */
+/** @type {Map<string, {settings: object, timer: NodeJS.Timeout|null, busy: boolean, last: {ok: boolean, ms: number|null}|null, removed: boolean}>} */
 const contexts = new Map();
 
 function log(...args) {
@@ -39,8 +38,7 @@ function createState(settings) {
     timer: null,
     busy: false,
     last: null,
-    removed: false,
-    title: null
+    removed: false
   };
 }
 
@@ -53,15 +51,6 @@ async function render(ev) {
   if (!state || !ev.action.isKey()) return;
 
   const server = getServer(state.settings.server);
-
-  // Первая строка — штатный заголовок клавиши. По умолчанию он выключен,
-  // поэтому текст не виден, пока пользователь не включит Title в приложении.
-  const title = buildTitle(server.name, state.settings);
-  if (state.title !== title) {
-    state.title = title;
-    await ev.action.setTitle(title);
-  }
-
   const svg = buildSvg(state.last, state.settings, { serverName: server.name });
   await ev.action.setImage(svgDataUri(svg));
 }
@@ -120,7 +109,6 @@ streamDeck.actions.onWillAppear(async (ev) => {
     state.settings = settings;
     state.last = null;
     state.removed = false;
-    state.title = null; // заголовок переустанавливаем
   } else {
     contexts.set(ev.action.id, createState(settings));
   }

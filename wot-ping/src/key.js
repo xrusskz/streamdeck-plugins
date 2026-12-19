@@ -1,18 +1,22 @@
 /*
   Отрисовка клавиши: картинка 144×144 в виде SVG data-URI.
 
-  Вторая строка — надпись (по умолчанию имя сервера), третья — пинг.
-  Обе рисует плагин, поэтому фон и цвета полностью под нашим контролем.
+  Все три строки рисует плагин, каждая со своим шрифтом, размером, цветом и
+  положением по вертикали (Y верхнего края в пикселях от верха клавиши, 0..144).
+  По горизонтали текст всегда по центру.
 */
 
 import {
   DEFAULT_COLORS,
   DEFAULT_FONT_FAMILY,
-  DEFAULT_NAME_COLOR,
-  DEFAULT_NAME_FONT_SIZE,
-  DEFAULT_NAME_Y,
-  DEFAULT_PING_FONT_SIZE,
-  DEFAULT_PING_Y
+  DEFAULT_LINE1_COLOR,
+  DEFAULT_LINE1_FONT_SIZE,
+  DEFAULT_LINE1_Y,
+  DEFAULT_LINE2_FONT_SIZE,
+  DEFAULT_LINE2_Y,
+  DEFAULT_LINE3_COLOR,
+  DEFAULT_LINE3_FONT_SIZE,
+  DEFAULT_LINE3_Y
 } from './servers.js';
 
 // Подписи, зависящие от выбранного языка клавиши.
@@ -75,68 +79,80 @@ function lineTop(requested, size) {
   return Math.min(Math.max(0, value), maxTop);
 }
 
-// Текст второй строки: имя выбранного сервера либо своя надпись.
-export function nameText(serverName, settings) {
+// Текст строки 1: своя надпись или имя выбранного сервера.
+export function line1Text(serverName, settings) {
   const s = settings || {};
-  const custom = typeof s.nameText === 'string' ? s.nameText.trim() : '';
-  return custom || serverName;
+  const custom = typeof s.line1Text === 'string' ? s.line1Text.trim() : '';
+  return custom || serverName || '';
 }
-// Текст третьей строки: измеренный пинг.
+
+// Текст строки 2: своя надпись или измеренный пинг (без единицы).
 export function pingText(last, settings) {
   const s = settings || {};
   const labels = LABELS[s.language === 'en' ? 'en' : 'ru'];
-  if (!last) return { text: '…', ok: false };
-  if (!last.ok) return { text: labels.unavailable, ok: false };
-  const digits = String(last.ms === null ? '?' : last.ms);
-  return { text: s.showUnit === false ? digits : `${digits} ${labels.unit}`, ok: true, ms: last.ms };
+  const custom = typeof s.line2Text === 'string' ? s.line2Text.trim() : '';
+  if (custom) return { text: custom, custom: true, ok: Boolean(last && last.ok), ms: last ? last.ms : null };
+  if (!last) return { text: '…', custom: false, ok: false, ms: null };
+  if (!last.ok) return { text: labels.unavailable, custom: false, ok: false, ms: null };
+  return { text: String(last.ms === null ? '?' : last.ms), custom: false, ok: true, ms: last.ms };
 }
 
-// Первая строка — штатный заголовок клавиши (Title). Если вторая строка и так
-// показывает имя сервера, заголовок остаётся пустым: иначе у клавиш с
-// включённым Title имя выводилось бы дважды.
-export function buildTitle(serverName, settings) {
+// Текст строки 3: своя надпись или единица «мс» / «ms».
+export function line3Text(settings) {
   const s = settings || {};
-  const customText = String(s.nameText || '').trim();
-  const showsServerName = s.showName !== false && !customText;
-  return showsServerName ? '' : serverName;
+  const labels = LABELS[s.language === 'en' ? 'en' : 'ru'];
+  const custom = typeof s.line3Text === 'string' ? s.line3Text.trim() : '';
+  return custom || labels.unit;
 }
 
 export function buildSvg(last, settings, options) {
   const s = settings || {};
   const opts = options || {};
   const colors = Object.assign({}, DEFAULT_COLORS, s.colors || {});
-  const labels = LABELS[s.language === 'en' ? 'en' : 'ru'];
 
-  // Вторая строка — надпись (скрывается чекбоксом), третья — пинг (всегда).
   // Каждая строка ставится по своему Y верхнего края (пиксели, 0..144).
   const lines = [];
 
-  const nameLabel = nameText(opts.serverName || '', s);
-  if (s.showName !== false && nameLabel) {
-    const size = fitFontSize(nameLabel, Number(s.nameFontSize) || DEFAULT_NAME_FONT_SIZE);
-    lines.push({
-      text: nameLabel,
-      size,
-      top: lineTop(s.nameY !== undefined ? s.nameY : DEFAULT_NAME_Y, size),
-      font: s.nameFontFamily || DEFAULT_FONT_FAMILY,
-      fill: s.nameColor || DEFAULT_NAME_COLOR
-    });
+  if (s.showLine1 !== false) {
+    const text = line1Text(opts.serverName || '', s);
+    if (text) {
+      const size = fitFontSize(text, Number(s.line1Size) || DEFAULT_LINE1_FONT_SIZE);
+      lines.push({
+        text,
+        size,
+        top: lineTop(s.line1Y !== undefined ? s.line1Y : DEFAULT_LINE1_Y, size),
+        font: s.line1Font || DEFAULT_FONT_FAMILY,
+        fill: s.line1Color || DEFAULT_LINE1_COLOR
+      });
+    }
   }
 
   {
     const ping = pingText(last, s);
-    const size = fitFontSize(ping.text, Number(s.pingFontSize) || DEFAULT_PING_FONT_SIZE);
+    const size = fitFontSize(ping.text, Number(s.line2Size) || DEFAULT_LINE2_FONT_SIZE);
     lines.push({
       text: ping.text,
       size,
-      top: lineTop(s.pingY !== undefined ? s.pingY : DEFAULT_PING_Y, size),
-      font: s.pingFontFamily || DEFAULT_FONT_FAMILY,
-      fill: ping.ok
-        ? (s.colorize === false ? colors.value : colorFor(ping.ms, s))
-        : colors.red,
-      unit: ping.ok && s.showUnit !== false ? labels.unit : '',
-      digits: ping.ok ? String(last.ms === null ? '?' : last.ms) : ping.text
+      top: lineTop(s.line2Y !== undefined ? s.line2Y : DEFAULT_LINE2_Y, size),
+      font: s.line2Font || DEFAULT_FONT_FAMILY,
+      fill: s.colorize === false
+        ? (colors.value || DEFAULT_LINE1_COLOR)
+        : (ping.ok ? colorFor(ping.ms, s) : colors.red)
     });
+  }
+
+  if (s.showLine3 !== false) {
+    const text = line3Text(s);
+    if (text) {
+      const size = fitFontSize(text, Number(s.line3Size) || DEFAULT_LINE3_FONT_SIZE);
+      lines.push({
+        text,
+        size,
+        top: lineTop(s.line3Y !== undefined ? s.line3Y : DEFAULT_LINE3_Y, size),
+        font: s.line3Font || DEFAULT_FONT_FAMILY,
+        fill: s.line3Color || DEFAULT_LINE3_COLOR
+      });
+    }
   }
 
   // Оптическая посадка строки: базовая линия на 0.8 кегля ниже верха строки.
@@ -145,16 +161,6 @@ export function buildSvg(last, settings, options) {
     const stack = `${escapeXml(line.font)}, Segoe UI, Arial, sans-serif`;
     const common = `x="${CARD.width / 2}" y="${baseline}" text-anchor="middle" ` +
       `font-family="${stack}" font-weight="700"`;
-    if (line.unit) {
-      const unitSize = Math.max(9, Math.round(line.size * 0.42));
-      return {
-        common,
-        sizeAttr: '',
-        inner: `<tspan font-size="${line.size}">${escapeXml(line.digits)}</tspan>` +
-          `<tspan font-size="${unitSize}" fill="${colors.unit}"> ${escapeXml(line.unit)}</tspan>`,
-        fill: line.fill
-      };
-    }
     return { common, sizeAttr: ` font-size="${line.size}"`, inner: escapeXml(line.text), fill: line.fill };
   });
 
