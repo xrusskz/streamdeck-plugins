@@ -29,7 +29,7 @@
 #
 | **PingSWoT** |
 |---|
-| ![PingSWoT](pingswot/images/gallery-1.png) |
+| ![PingSWoT](pingswot/images/12-19-2026_2035.png) |
 
 | Что делает | Платформа | Папка |
 |---|---|---|
