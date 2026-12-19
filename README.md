@@ -1,12 +1,15 @@
 # Stream Deck plugins
 
-![WoT Ping](wot-ping/images/hero.jpg)
+| WoT Ping | StatusWoT |
+|---|---|
+| ![WoT Ping](wot-ping/images/hero.jpg) | ![StatusWoT](status-wot/images/hero.jpg) |
 
 Плагины для Elgato Stream Deck: исходники и готовые к установке пакеты.
 
 | Плагин | Что делает | Платформа | Папка |
 |---|---|---|---|
 | **WoT Ping** | ICMP-пинг до игрового сервера World of Tanks / «Мир танков» на клавише: три строки (заголовок, надпись, пинг), цвет по порогам, свой фон | Windows | [`wot-ping/`](wot-ping/) |
+| **StatusWoT** | Число игроков онлайн на серверах World of Tanks на клавише: четыре строки (заголовок, надпись, число, «игроков»), цвет по состоянию сервера, свой фон. Данные — wgstatus.com | Windows | [`status-wot/`](status-wot/) |
 
 ## Установка плагинов
 
@@ -23,8 +26,8 @@
 - **Node.js 24 или выше** — отдельно ставить не нужно, используется встроенный
   в Stream Deck Node.js.
 
-Платформа: Windows 10+ (пинг измеряется штатным `ping.exe`, macOS не
-поддерживается).
+Платформа: Windows 10+ (WoT Ping измеряет пинг штатным `ping.exe`; StatusWoT
+работает на встроенном в Node.js `fetch`; macOS не поддерживается).
 
 ## Сборка из исходников
 
@@ -32,11 +35,11 @@
 через rollup, `@elgato/streamdeck` упаковывается внутрь):
 
 ```powershell
-cd wot-ping
+cd wot-ping            # или: cd status-wot
 npm install
-npm run build      # src/ -> com.bubuka.wotping.sdPlugin/bin/plugin.js
-npm run validate   # проверка манифеста официальным валидатором
-npm run pack       # dist/<uuid>.streamDeckPlugin
+npm run build          # src/ -> <uuid>.sdPlugin/bin/plugin.js
+npm run validate       # проверка манифеста официальным валидатором
+npm run pack           # dist/<uuid>.streamDeckPlugin
 ```
 
 Подробности, грабли и заметки по отладке — в `README.md` соответствующего
@@ -44,7 +47,7 @@ npm run pack       # dist/<uuid>.streamDeckPlugin
 
 ## Скриншоты
 
-WoT Ping — клавиша с пингом в интерфейсе Stream Deck:
+**WoT Ping** — клавиша с пингом в интерфейсе Stream Deck:
 
 | Настройки | Клавиша на устройстве |
 |---|---|
@@ -52,10 +55,20 @@ WoT Ping — клавиша с пингом в интерфейсе Stream Deck:
 
 Ещё: [скриншот 1](wot-ping/images/screenshot-1.jpg) · [скриншот 4](wot-ping/images/screenshot-4.jpg)
 
-## Изображения для карточки в Elgato Marketplace
+**StatusWoT** — онлайн серверов в интерфейсе Stream Deck:
 
-Три изображения галереи (PNG, 1920 × 960) и иконка (PNG, 288 × 288) — в
-`wot-ping/images/`:
+| Настройки | Клавиши на устройстве |
+|---|---|
+| ![Настройки](status-wot/images/screenshot-1.png) | ![Клавиши](status-wot/images/gallery-1.png) |
+
+Ещё: [цвета состояния](status-wot/images/gallery-2.png) · [примеры оформления](status-wot/images/gallery-3.png)
+
+## Изображения для карточек в Elgato Marketplace
+
+Для каждого плагина — три изображения галереи (PNG, 1920 × 960) и иконка
+карточки (PNG, 288 × 288) в папке `images/`:
+
+**WoT Ping** (`wot-ping/images/`):
 
 | Обзор устройства | Цветовые пороги | Настройки |
 |---|---|---|
@@ -66,6 +79,18 @@ WoT Ping — клавиша с пингом в интерфейсе Stream Deck:
 - `gallery-3.png` — property inspector и примеры кастомных клавиш;
 - `icon-288.png` — иконка карточки продукта.
 
+**StatusWoT** (`status-wot/images/`):
+
+| Обзор устройства | Цвета состояния | Настройки и примеры |
+|---|---|---|
+| ![Обзор](status-wot/images/gallery-1.png) | ![Состояния](status-wot/images/gallery-2.png) | ![Настройки](status-wot/images/gallery-3.png) |
+
+- `gallery-1.png` — Stream Deck с 15 клавишами: RU1–RU9, EU1–EU5, ASIA (также
+  используется как thumbnail);
+- `gallery-2.png` — четыре состояния сервера: good / minor / major / офлайн;
+- `gallery-3.png` — property inspector и примеры оформления клавиш;
+- `icon-288.png` — иконка карточки продукта.
+
 ## Структура репозитория
 
 ```
@@ -74,6 +99,13 @@ wot-ping/                            # один плагин — одна пап
 ├─ com.bubuka.wotping.sdPlugin/      # готовый плагин: манифест, бандл, PI, иконки
 ├─ dist/                             # собранный .streamDeckPlugin
 ├─ images/                           # hero.jpg, скриншоты и изображения Marketplace
+├─ rollup.config.mjs
+└─ package.json
+status-wot/                          # второй плагин — по той же схеме
+├─ src/
+├─ com.bubuka.statuswot.sdPlugin/
+├─ dist/
+├─ images/
 ├─ rollup.config.mjs
 └─ package.json
 ```

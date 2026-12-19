@@ -1,0 +1,53 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"SDKVersion": 3,
+	"UUID": "com.bubuka.statuswot",
+	"Name": "StatusWoT",
+	"Version": "1.0.0.0",
+	"Author": "Bubuka",
+	"URL": "https://wgstatus.com/wot",
+	"Description": "Shows the number of players online on World of Tanks servers (RU1-RU9, EU1-EU5, NA, ASIA) on a Stream Deck key. Three lines: the native title, a caption and the player count, each with its own font, size and colour. Colour-coded server status, custom background, RU/EN interface. Data source: wgstatus.com. Requires Node.js version 24 or higher. Requires Stream Deck version 7.1 or higher.",
+	"Category": "StatusWoT",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"Icon": "imgs/plugin/marketplace",
+	"CodePath": "bin/plugin.js",
+	"Nodejs": {
+		"Version": "24"
+	},
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Actions": [
+		{
+			"UUID": "com.bubuka.statuswot.status",
+			"Name": "StatusWoT",
+			"Tooltip": "Players online on the selected World of Tanks server, colour-coded by server status",
+			"Icon": "imgs/actions/status/icon",
+			"PropertyInspectorPath": "propertyinspector/index.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"UserTitleEnabled": true,
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/actions/status/key",
+					"Name": "StatusWoT",
+					"Title": "RU1",
+					"TitleAlignment": "top",
+					"TitleColor": "#e6edf5",
+					"ShowTitle": false,
+					"FontFamily": "Segoe UI",
+					"FontSize": 14,
+					"FontStyle": "Bold"
+				}
+			]
+		}
+	]
+}
