@@ -9,6 +9,19 @@
 <body>
   <div class="pi">
 
+    <!-- Язык (первый раздел) -->
+    <section class="section">
+      <div class="section-title" data-i18n="sectionLanguage"></div>
+      <div class="row">
+        <label class="label" for="language" data-i18n="labelLanguage"></label>
+        <select id="language" class="control">
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div class="hint" data-i18n="hintLanguage"></div>
+    </section>
+
     <!-- 1. Сервер -->
     <section class="section">
       <div class="section-title" data-i18n="sectionServer"></div>
@@ -25,8 +38,10 @@
       <div class="row">
         <label class="label" for="interval" data-i18n="labelInterval"></label>
         <div class="control inline">
-          <input id="interval" type="number" min="5" max="3600" step="1" value="15" />
+          <input id="interval" class="pos-input" type="number" min="5" max="3600" step="1" value="15" />
           <span class="unit" data-i18n="unitSec"></span>
+          <button type="button" class="step-btn" id="intervalInc" data-i18n-title="titleIntervalUp">&#9650;</button>
+          <button type="button" class="step-btn" id="intervalDec" data-i18n-title="titleIntervalDown">&#9660;</button>
         </div>
       </div>
       <div class="hint" data-i18n="hintInterval"></div>
@@ -57,8 +72,10 @@
         <div class="row">
           <label class="label" for="nameFontSize" data-i18n="labelSize"></label>
           <div class="control inline">
-            <input id="nameFontSize" type="number" min="12" max="120" step="1" value="26" />
+            <input id="nameFontSize" class="pos-input" type="number" min="12" max="120" step="1" value="26" />
             <span class="unit" data-i18n="unitPx"></span>
+            <button type="button" class="step-btn" id="nameFontSizeInc" data-i18n-title="titleSizeUp">&#9650;</button>
+            <button type="button" class="step-btn" id="nameFontSizeDec" data-i18n-title="titleSizeDown">&#9660;</button>
           </div>
         </div>
         <div class="row">
@@ -66,8 +83,8 @@
           <div class="control inline">
             <input id="nameY" class="pos-input" type="number" min="0" max="144" step="1" value="29" />
             <span class="unit" data-i18n="unitPx"></span>
-            <button type="button" class="step-btn" id="nameYDec" data-i18n-title="stepDecrease">▲</button>
-            <button type="button" class="step-btn" id="nameYInc" data-i18n-title="stepIncrease">▼</button>
+            <button type="button" class="step-btn" id="nameYDec" data-i18n-title="titleMoveUp">&#9650;</button>
+            <button type="button" class="step-btn" id="nameYInc" data-i18n-title="titleMoveDown">&#9660;</button>
           </div>
         </div>
         <div class="row">
@@ -91,8 +108,10 @@
         <div class="row">
           <label class="label" for="valueFontSize" data-i18n="labelSize"></label>
           <div class="control inline">
-            <input id="valueFontSize" type="number" min="12" max="120" step="1" value="56" />
+            <input id="valueFontSize" class="pos-input" type="number" min="12" max="120" step="1" value="56" />
             <span class="unit" data-i18n="unitPx"></span>
+            <button type="button" class="step-btn" id="valueFontSizeInc" data-i18n-title="titleSizeUp">&#9650;</button>
+            <button type="button" class="step-btn" id="valueFontSizeDec" data-i18n-title="titleSizeDown">&#9660;</button>
           </div>
         </div>
         <div class="row">
@@ -100,8 +119,8 @@
           <div class="control inline">
             <input id="valueY" class="pos-input" type="number" min="0" max="144" step="1" value="61" />
             <span class="unit" data-i18n="unitPx"></span>
-            <button type="button" class="step-btn" id="valueYDec" data-i18n-title="stepDecrease">▲</button>
-            <button type="button" class="step-btn" id="valueYInc" data-i18n-title="stepIncrease">▼</button>
+            <button type="button" class="step-btn" id="valueYDec" data-i18n-title="titleMoveUp">&#9650;</button>
+            <button type="button" class="step-btn" id="valueYInc" data-i18n-title="titleMoveDown">&#9660;</button>
           </div>
         </div>
         <div class="row check">
@@ -138,8 +157,10 @@
         <div class="row">
           <label class="label" for="unitFontSize" data-i18n="labelSize"></label>
           <div class="control inline">
-            <input id="unitFontSize" type="number" min="12" max="120" step="1" value="22" />
+            <input id="unitFontSize" class="pos-input" type="number" min="12" max="120" step="1" value="22" />
             <span class="unit" data-i18n="unitPx"></span>
+            <button type="button" class="step-btn" id="unitFontSizeInc" data-i18n-title="titleSizeUp">&#9650;</button>
+            <button type="button" class="step-btn" id="unitFontSizeDec" data-i18n-title="titleSizeDown">&#9660;</button>
           </div>
         </div>
         <div class="row">
@@ -147,8 +168,8 @@
           <div class="control inline">
             <input id="unitY" class="pos-input" type="number" min="0" max="144" step="1" value="116" />
             <span class="unit" data-i18n="unitPx"></span>
-            <button type="button" class="step-btn" id="unitYDec" data-i18n-title="stepDecrease">▲</button>
-            <button type="button" class="step-btn" id="unitYInc" data-i18n-title="stepIncrease">▼</button>
+            <button type="button" class="step-btn" id="unitYDec" data-i18n-title="titleMoveUp">&#9650;</button>
+            <button type="button" class="step-btn" id="unitYInc" data-i18n-title="titleMoveDown">&#9660;</button>
           </div>
         </div>
         <div class="row">
@@ -161,28 +182,50 @@
       </div>
     </section>
 
-    <!-- 7. Цвета состояния -->
+    <!-- 7. Цвета и пороги -->
     <section class="section" id="colorsSection">
       <div class="section-title" data-i18n="sectionColors"></div>
 
       <div class="level">
         <input id="colorGreen" type="color" value="#3ddc67" aria-labelledby="nameGreen" />
         <span class="level-name" id="nameGreen" data-i18n="levelGreen"></span>
+        <span class="level-rule">
+          <span data-i18n="moreThan"></span>
+          <input id="thresholdGreen" class="pos-input" type="number" min="1" max="1000000" step="1" value="30000" />
+          <span data-i18n="unitPlayers"></span>
+          <button type="button" class="step-btn" id="thresholdGreenInc" data-i18n-title="titleThresholdUp">&#9650;</button>
+          <button type="button" class="step-btn" id="thresholdGreenDec" data-i18n-title="titleThresholdDown">&#9660;</button>
+        </span>
       </div>
 
       <div class="level">
         <input id="colorYellow" type="color" value="#f2ce3c" aria-labelledby="nameYellow" />
         <span class="level-name" id="nameYellow" data-i18n="levelYellow"></span>
+        <span class="level-rule">
+          <span data-i18n="moreThan"></span>
+          <input id="thresholdYellow" class="pos-input" type="number" min="1" max="1000000" step="1" value="20000" />
+          <span data-i18n="unitPlayers"></span>
+          <button type="button" class="step-btn" id="thresholdYellowInc" data-i18n-title="titleThresholdUp">&#9650;</button>
+          <button type="button" class="step-btn" id="thresholdYellowDec" data-i18n-title="titleThresholdDown">&#9660;</button>
+        </span>
       </div>
 
       <div class="level">
         <input id="colorOrange" type="color" value="#f79a2b" aria-labelledby="nameOrange" />
         <span class="level-name" id="nameOrange" data-i18n="levelOrange"></span>
+        <span class="level-rule">
+          <span data-i18n="moreThan"></span>
+          <input id="thresholdOrange" class="pos-input" type="number" min="1" max="1000000" step="1" value="10000" />
+          <span data-i18n="unitPlayers"></span>
+          <button type="button" class="step-btn" id="thresholdOrangeInc" data-i18n-title="titleThresholdUp">&#9650;</button>
+          <button type="button" class="step-btn" id="thresholdOrangeDec" data-i18n-title="titleThresholdDown">&#9660;</button>
+        </span>
       </div>
 
       <div class="level">
         <input id="colorRed" type="color" value="#ff5252" aria-labelledby="nameRed" />
         <span class="level-name" id="nameRed" data-i18n="levelRed"></span>
+        <span class="level-rule" id="redRule"></span>
       </div>
 
       <div class="hint" data-i18n="hintColors"></div>
@@ -207,20 +250,7 @@
       <div class="hint" data-i18n="hintBackground"></div>
     </section>
 
-    <!-- 9. Язык -->
-    <section class="section">
-      <div class="section-title" data-i18n="sectionLanguage"></div>
-      <div class="row">
-        <label class="label" for="language" data-i18n="labelLanguage"></label>
-        <select id="language" class="control">
-          <option value="ru">Русский</option>
-          <option value="en">English</option>
-        </select>
-      </div>
-      <div class="hint" data-i18n="hintLanguage"></div>
-    </section>
-
-    <!-- 10. Помощь -->
+    <!-- 9. Помощь -->
     <details class="help">
       <summary data-i18n="helpTitle"></summary>
       <div class="help-body" id="helpBody"></div>

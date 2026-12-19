@@ -9,30 +9,12 @@
   --bg-input: #3d3d3d;
   --border: #4a4a4a;
   --border-dim: #3a3a3a;
-  --text: #ffffff;   /* значения в полях и кнопках */
-  --text-dim: #9a9a9a; /* названия полей, подсказки и примечания */
-  --title: #00b8d4;  /* заголовки секций */
+  --text: #d8d8d8;
+  --text-dim: #9a9a9a;
   --focus: #7a7a7a;
-}
-
-/* Светлая тема приложения: белый текст меняется на чёрный */
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg-input: #f0f0f0;
-    --border: #c4c4c4;
-    --border-dim: #d8d8d8;
-    --text: #000000;
-    --text-dim: #6b6b6b;
-    --focus: #8a8a8a;
-  }
-
-  input[type="text"]::placeholder {
-    color: #8a8a8a;
-  }
-
-  .step-btn:active {
-    background: #dcdcdc;
-  }
+  --accent: #00b8d4;   /* заголовки разделов */
+  --name: #9a9a9a;     /* названия полей */
+  --muted: #9a9a9a;    /* подсказки и примечания */
 }
 
 * {
@@ -43,7 +25,7 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   font-family: "Segoe UI", system-ui, sans-serif;
   font-size: 12px;
@@ -65,7 +47,7 @@ body {
 
 .section-title {
   margin-bottom: 6px;
-  color: var(--title);
+  color: #00b8d4;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -89,12 +71,12 @@ body {
 }
 
 .check-label {
-  color: var(--text-dim);
+  color: var(--name);
 }
 
 .label {
   flex: 0 0 84px;
-  color: var(--text-dim);
+  color: var(--name);
   text-align: right;
   font-weight: 600;
 }
@@ -140,62 +122,13 @@ input[type="number"] {
 }
 
 .unit {
-  color: var(--text-dim);
+  color: var(--muted);
   white-space: nowrap;
-}
-
-/* Поле положения строки: без штатных стрелок number-поля — у них верх
-   увеличивает, а низ уменьшает, а здесь наоборот: ▲ уменьшает, ▼ увеличивает. */
-input.pos-input {
-  flex: 0 0 46px;
-  width: 46px;
-}
-
-input.pos-input::-webkit-inner-spin-button,
-input.pos-input::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-input.pos-input {
-  -moz-appearance: textfield;
-  appearance: textfield;
-}
-
-.step-btn {
-  flex: 0 0 22px;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  background: var(--bg-input);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  font-family: inherit;
-  font-size: 9px;
-  line-height: 1;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.step-btn:hover:not(:disabled) {
-  border-color: var(--focus);
-}
-
-.step-btn:active:not(:disabled) {
-  background: var(--border);
-}
-
-.step-btn:disabled {
-  opacity: 0.4;
-  cursor: default;
 }
 
 .hint {
   margin-top: 4px;
-  color: var(--text-dim);
+  color: var(--muted);
   font-size: 11px;
   line-height: 1.35;
 }
@@ -234,7 +167,7 @@ input.pos-input {
 }
 
 .bg-empty {
-  color: var(--text-dim);
+  color: var(--muted);
   font-size: 10px;
   line-height: 1.2;
   padding: 0 4px;
@@ -282,6 +215,53 @@ input.pos-input {
   pointer-events: none;
 }
 
+/* Поле со стрелками шага (как в StatusWoT): без штатных спиннеров number-поля.
+   Штатные стрелки верх/низ не подходят: у положения верх уменьшает Y, а не увеличивает. */
+input.pos-input {
+  flex: 0 0 46px;
+  width: 46px;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input.pos-input::-webkit-inner-spin-button,
+input.pos-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Кнопки-стрелки ▲/▼ (как в StatusWoT): 22×22, в ряд справа от поля. */
+.step-btn {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: var(--bg-input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 9px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-btn:hover:not(:disabled) {
+  border-color: var(--focus);
+}
+
+.step-btn:active:not(:disabled) {
+  background: var(--border);
+}
+
+.step-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
 .hint-error {
   color: #ef6b6b;
 }
@@ -296,20 +276,18 @@ input.pos-input {
 .level-name {
   flex: 1 1 auto;
   min-width: 0;
-  color: var(--text-dim);
+  color: var(--name);
 }
 
 .level-rule {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: var(--text-dim);
+  color: var(--muted);
   white-space: nowrap;
 }
 
 .level-rule input[type="number"] {
-  flex: 0 0 58px;
-  width: 58px;
   padding: 3px 5px;
 }
 
@@ -335,7 +313,7 @@ input[type="color"]::-webkit-color-swatch {
 input[type="checkbox"] {
   width: 16px;
   height: 16px;
-  accent-color: #5b8def;
+  accent-color: var(--accent);
 }
 
 .help {
@@ -345,7 +323,7 @@ input[type="checkbox"] {
 }
 
 .help summary {
-  color: var(--text-dim);
+  color: #00b8d4;
   font-weight: 600;
   cursor: pointer;
   outline: none;
@@ -353,7 +331,7 @@ input[type="checkbox"] {
 
 .help-body {
   margin-top: 6px;
-  color: var(--text-dim);
+  color: var(--muted);
   font-size: 11px;
   line-height: 1.45;
 }

@@ -12,6 +12,7 @@ import {
 	DEFAULT_NAME_COLOR,
 	DEFAULT_NAME_FONT_SIZE,
 	DEFAULT_NAME_Y,
+	DEFAULT_THRESHOLDS,
 	DEFAULT_UNIT_COLOR,
 	DEFAULT_UNIT_FONT_SIZE,
 	DEFAULT_UNIT_Y,
@@ -28,13 +29,19 @@ export const LABELS = {
 export const CARD = { width: 144, height: 144 };
 const CONTENT_MAX_WIDTH = 132; // горизонтальный запас по краям клавиши
 
-// Цвет по состоянию сервера в терминах wgstatus.com.
-export function colorFor(state, settings) {
+// Цвет по числу игроков онлайн. Пороги (по умолчанию 30000 / 20000 / 10000)
+// задаются в настройках и убывают: зелёный — строго больше green, жёлтый —
+// строго больше yellow, оранжевый — строго больше orange, иначе красный.
+// Для «офлайн» и «нет данных» (online не число) — всегда красный.
+export function colorForOnline(online, settings) {
 	const colors = Object.assign({}, DEFAULT_COLORS, (settings && settings.colors) || {});
-	if (state === 'good') return colors.green;
-	if (state === 'minor') return colors.yellow;
-	if (state === 'major') return colors.orange;
-	return colors.red; // offline и неизвестное состояние
+	const thresholds = Object.assign({}, DEFAULT_THRESHOLDS, (settings && settings.thresholds) || {});
+	const count = Number(online);
+	if (online === null || online === undefined || !Number.isFinite(count)) return colors.red;
+	if (count > thresholds.green) return colors.green;
+	if (count > thresholds.yellow) return colors.yellow;
+	if (count > thresholds.orange) return colors.orange;
+	return colors.red;
 }
 
 function escapeXml(text) {
@@ -150,12 +157,16 @@ export function buildSvg(last, settings, options) {
 	{
 		const value = valueText(last, s);
 		const valueY = Number(s.valueY);
+		// Офлайн и «нет данных» — всегда красные; число — по порогам или одним цветом.
+		const valueFill = !value.showDigits
+			? colors.red
+			: (s.colorize === false ? colors.value : colorForOnline(last.online, s));
 		lines.push({
 			text: value.text,
 			top: Number.isFinite(valueY) ? valueY : DEFAULT_VALUE_Y,
 			size: fitFontSize(value.text, Number(s.valueFontSize) || DEFAULT_VALUE_FONT_SIZE, Infinity, CONTENT_MAX_WIDTH),
 			font: s.valueFontFamily || DEFAULT_FONT_FAMILY,
-			fill: s.colorize === false ? colors.value : colorFor(value.state, s)
+			fill: valueFill
 		});
 	}
 

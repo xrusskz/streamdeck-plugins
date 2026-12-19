@@ -75,18 +75,24 @@ const DEFAULT_UNIT_FONT_SIZE = 22;
 const FONT_SIZE_MIN = 12;
 const FONT_SIZE_MAX = 120; // клавиша 144x144: больше просто не влезет
 
-// Цвета: уровни состояния сервера по данным wgstatus.com —
-//   good   → всё в порядке (зелёный)
-//   minor  → мелкие сбои (жёлтый)
-//   major  → крупные сбои (оранжевый)
-//   офлайн → сервер недоступен (красный)
+// Цвета: четыре уровня окраски числа игроков по порогам (больше — лучше):
+//   больше green  → зелёный
+//   больше yellow → жёлтый
+//   больше orange → оранжевый
+//   иначе         → красный (в том числе «офлайн» и «нет данных»)
 const DEFAULT_COLORS = {
 	green: '#3ddc67',
 	yellow: '#f2ce3c',
 	orange: '#f79a2b',
 	red: '#ff5252',
-	value: '#e6edf5' // цвет цифр при выключенной окраске по состоянию
+	value: '#e6edf5' // цвет цифр при выключенной окраске по порогам
 };
+
+// Пороги по числу игроков онлайн: по умолчанию 30000 / 20000 / 10000.
+// Должны убывать: green > yellow > orange.
+const DEFAULT_THRESHOLDS = { green: 30000, yellow: 20000, orange: 10000 };
+const THRESHOLD_MIN = 1;
+const THRESHOLD_MAX = 1000000;
 
 // ---------------------------------------------------------------------------
 // Четыре строки клавиши
@@ -96,7 +102,7 @@ const DEFAULT_COLORS = {
 //   2. Вторая строка — надпись: по умолчанию имя сервера, любой текст,
 //      свой шрифт, размер и цвет. Скрывается чекбоксом.
 //   3. Третья строка — число игроков онлайн: свой шрифт и размер,
-//      окраска по состоянию сервера. Показывается всегда.
+//      окраска по порогам числа игроков. Показывается всегда.
 //   4. Четвёртая строка — подпись «игроков»: отдельная строка со своим
 //      текстом, шрифтом, размером, цветом и положением. Скрывается чекбоксом.
 // ---------------------------------------------------------------------------
@@ -111,7 +117,7 @@ const DEFAULT_SHOW_UNIT = true;
 const DEFAULT_UNIT_TEXT = '';
 const DEFAULT_UNIT_COLOR = '#93a1b5';
 
-// Окраска цифр по состоянию сервера: true — по уровням, false — один цвет.
+// Окраска цифр по порогам числа игроков: true — по уровням, false — один цвет.
 const DEFAULT_COLORIZE = true;
 
 // Положение строк по вертикали: у каждой строки своя координата в пикселях —
@@ -167,6 +173,16 @@ function normalizeBackground(value) {
 function normalizeNameText(value) {
 	const text = typeof value === 'string' ? value : '';
 	return text.replace(/[\r\n\t]+/g, ' ').trim().slice(0, NAME_TEXT_MAX);
+}
+
+// Пороги окраски по числу игроков: должны убывать (green > yellow > orange).
+// Считаем снизу вверх, чтобы нарушенный порядок подтягивался к соседнему порогу.
+function normalizeThresholds(raw) {
+	const source = raw && typeof raw === 'object' ? raw : {};
+	const orange = clampInt(source.orange, THRESHOLD_MIN, THRESHOLD_MAX, DEFAULT_THRESHOLDS.orange);
+	const yellow = clampInt(source.yellow, orange + 1, THRESHOLD_MAX, DEFAULT_THRESHOLDS.yellow);
+	const green = clampInt(source.green, yellow + 1, THRESHOLD_MAX, DEFAULT_THRESHOLDS.green);
+	return { green, yellow, orange };
 }
 
 // Расчёт координат по прежней раскладке (блок из двух строк: top/middle/bottom).
@@ -258,6 +274,7 @@ function normalizeSettings(raw, fallbackLanguage) {
 		unitY: clampInt(source.unitY, POSITION_MIN, POSITION_MAX, DEFAULT_UNIT_Y),
 
 		background: normalizeBackground(source.background),
+		thresholds: normalizeThresholds(source.thresholds),
 		colors: {
 			green: normalizeColor(colors.green, DEFAULT_COLORS.green),
 			yellow: normalizeColor(colors.yellow, DEFAULT_COLORS.yellow),
@@ -284,6 +301,9 @@ export {
 	FONT_SIZE_MIN,
 	FONT_SIZE_MAX,
 	DEFAULT_COLORS,
+	DEFAULT_THRESHOLDS,
+	THRESHOLD_MIN,
+	THRESHOLD_MAX,
 	NAME_TEXT_MAX,
 	DEFAULT_SHOW_NAME,
 	DEFAULT_NAME_TEXT,
@@ -302,5 +322,6 @@ export {
 	getServer,
 	normalizeBackground,
 	normalizeNameText,
+	normalizeThresholds,
 	normalizeSettings
 };

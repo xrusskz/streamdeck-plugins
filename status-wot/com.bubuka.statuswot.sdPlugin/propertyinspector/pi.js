@@ -70,6 +70,7 @@ const DEFAULTS = {
 	unitY: 116,
 
 	background: '',
+	thresholds: { green: 30000, yellow: 20000, orange: 10000 },
 	colors: {
 		green: '#3ddc67',
 		yellow: '#f2ce3c',
@@ -82,7 +83,8 @@ const DEFAULTS = {
 const LIMITS = {
 	interval: { min: 5, max: 3600 },
 	fontSize: { min: 12, max: 120 },
-	position: { min: 0, max: 144 }
+	position: { min: 0, max: 144 },
+	threshold: { min: 1, max: 1000000 }
 };
 
 // Прежняя раскладка (до появления координат nameY / valueY) — нужна, чтобы
@@ -116,11 +118,17 @@ const I18N = {
 		labelNameText: 'Текст',
 		labelNameColor: 'Цвет',
 		labelShowName: 'Показывать строку',
-		hintName: 'Пустое поле — выводится имя выбранного сервера. Можно вписать свой текст (до 40 символов). «Положение» — верх строки в пикселях от верха клавиши (0–144): ▲ уменьшает, ▼ увеличивает.',
+		hintName: 'Пустое поле — выводится имя выбранного сервера. Можно вписать свой текст (до 40 символов). «Положение» — верх строки в пикселях от верха клавиши (0–144).',
 		sectionValue: 'Третья строка — игроки онлайн',
 		labelPosition: 'Положение',
-		stepDecrease: 'Уменьшить на 1 px',
-		stepIncrease: 'Увеличить на 1 px',
+		titleMoveUp: 'Переместить строку вверх',
+		titleMoveDown: 'Переместить строку вниз',
+		titleSizeUp: 'Увеличить размер',
+		titleSizeDown: 'Уменьшить размер',
+		titleIntervalUp: 'Увеличить период',
+		titleIntervalDown: 'Уменьшить период',
+		titleThresholdUp: 'Увеличить порог',
+		titleThresholdDown: 'Уменьшить порог',
 		labelFont: 'Шрифт',
 		labelSize: 'Размер',
 		unitPx: 'px',
@@ -128,17 +136,20 @@ const I18N = {
 		labelShowUnit: 'Показывать строку',
 		labelUnitText: 'Текст',
 		labelUnitColor: 'Цвет',
-		hintUnit: 'Пустое поле — выводится «игроков» (на английском — players). Можно вписать свой текст (до 40 символов). «Положение» — верх строки в пикселях от верха клавиши (0–144): ▲ уменьшает, ▼ увеличивает.',
-		labelColorize: 'Окрашивать по состоянию сервера',
+		hintUnit: 'Пустое поле — выводится «игроков» (на английском — players). Можно вписать свой текст (до 40 символов). «Положение» — верх строки в пикселях от верха клавиши (0–144).',
+		labelColorize: 'Окрашивать по порогам',
 		labelValueColor: 'Цвет цифр',
-		hintValue: 'Шрифт и размер числа игроков. «Положение» — верх строки в пикселях от верха клавиши (0–144): ▲ уменьшает, ▼ увеличивает. «Офлайн» и «нет данных» пишутся словами.',
+		hintValue: 'Шрифт и размер числа игроков. «Положение» — верх строки в пикселях от верха клавиши (0–144). «Офлайн» и «нет данных» пишутся словами.',
 		hintColorize: 'Снимите галочку, чтобы все числа были одного цвета. «Офлайн» и «нет данных» всегда красные.',
-		sectionColors: 'Цвета состояния',
-		levelGreen: 'Зелёный — всё в порядке',
-		levelYellow: 'Жёлтый — мелкие сбои',
-		levelOrange: 'Оранжевый — крупные сбои',
-		levelRed: 'Красный — офлайн или нет данных',
-		hintColors: 'Состояние сервера берётся из поля majority в ответе wgstatus.com: good, minor, major. Красным показываются также «офлайн» и «нет данных».',
+		sectionColors: 'Цвета и пороги',
+		levelGreen: 'Зелёный',
+		levelYellow: 'Жёлтый',
+		levelOrange: 'Оранжевый',
+		levelRed: 'Красный',
+		moreThan: 'более',
+		lessThan: 'меньше',
+		unitPlayers: 'игроков',
+		hintColors: 'Пороги указываются в числе игроков онлайн и должны убывать: зелёный > жёлтый > оранжевый. Красным показываются также «офлайн» и «нет данных».',
 		sectionBackground: 'Фон клавиши',
 		bgEmpty: 'Нет фона',
 		bgPick: 'Выбрать картинку…',
@@ -155,7 +166,7 @@ const I18N = {
 			'<li>Показывается число игроков онлайн: у кластера (RU1–RU9, EU1–EU5, USC, SA, ASIA) либо у региона целиком (ALL, RU, EU, NA, ASIA, Steam).</li>' +
 			'<li>Клавиша обновляется по таймеру; нажатие на клавишу обновляет данные сразу.</li>' +
 			'<li>«Нет данных» — запрос не удался или сервис не вернул запись; «офлайн» — сервер помечен офлайн в ответе API.</li>' +
-			'<li>Цвет числа зависит от состояния сервера (раздел «Цвета состояния»).</li>' +
+			'<li>Цвет числа зависит от порогов по числу игроков (раздел «Цвета и пороги»): по умолчанию зелёный — больше 30 000, жёлтый — больше 20 000, оранжевый — больше 10 000, красный — меньше 10 000.</li>' +
 			'<li>RU7 сейчас отсутствует в ответе wgstatus.com: клавиша показывает «нет данных», а когда сервер восстановится и появится в ответе — значение подставится автоматически.</li>' +
 			'<li>Первая строка — штатный заголовок Stream Deck; он выключен по умолчанию, шрифт заголовка настраивается в приложении.</li>' +
 			'<li>Вторую и третью строки рисует плагин в картинке клавиши, поэтому своя картинка на клавише их скроет — уберите её или задайте фон в настройках плагина.</li>' +
@@ -176,11 +187,17 @@ const I18N = {
 		labelNameText: 'Text',
 		labelNameColor: 'Colour',
 		labelShowName: 'Show the line',
-		hintName: 'Leave empty to show the selected server name. You can type your own text (up to 40 characters). “Position” is the top of the line in pixels from the top edge of the key (0–144): ▲ decreases, ▼ increases.',
+		hintName: 'Leave empty to show the selected server name. You can type your own text (up to 40 characters). “Position” is the top of the line in pixels from the top edge of the key (0–144).',
 		sectionValue: 'Third line — players online',
 		labelPosition: 'Position',
-		stepDecrease: 'Decrease by 1 px',
-		stepIncrease: 'Increase by 1 px',
+		titleMoveUp: 'Move the line up',
+		titleMoveDown: 'Move the line down',
+		titleSizeUp: 'Increase size',
+		titleSizeDown: 'Decrease size',
+		titleIntervalUp: 'Increase interval',
+		titleIntervalDown: 'Decrease interval',
+		titleThresholdUp: 'Increase threshold',
+		titleThresholdDown: 'Decrease threshold',
 		labelFont: 'Font',
 		labelSize: 'Size',
 		unitPx: 'px',
@@ -188,17 +205,20 @@ const I18N = {
 		labelShowUnit: 'Show the line',
 		labelUnitText: 'Text',
 		labelUnitColor: 'Colour',
-		hintUnit: 'Leave empty to show “players” (in Russian — «игроков»). You can type your own text (up to 40 characters). “Position” is the top of the line in pixels from the top edge of the key (0–144): ▲ decreases, ▼ increases.',
-		labelColorize: 'Colour by server status',
+		hintUnit: 'Leave empty to show “players” (in Russian — «игроков»). You can type your own text (up to 40 characters). “Position” is the top of the line in pixels from the top edge of the key (0–144).',
+		labelColorize: 'Colour by thresholds',
 		labelValueColor: 'Digit colour',
-		hintValue: 'Font and size of the player count. “Position” is the top of the line in pixels from the top edge of the key (0–144): ▲ decreases, ▼ increases. “Offline” and “no data” are written as words.',
+		hintValue: 'Font and size of the player count. “Position” is the top of the line in pixels from the top edge of the key (0–144). “Offline” and “no data” are written as words.',
 		hintColorize: 'Clear the checkbox to use one colour for all numbers. “Offline” and “no data” are always red.',
-		sectionColors: 'Status colours',
-		levelGreen: 'Green — all good',
-		levelYellow: 'Yellow — minor issues',
-		levelOrange: 'Orange — major issues',
-		levelRed: 'Red — offline or no data',
-		hintColors: 'The server status comes from the majority field of the wgstatus.com response: good, minor, major. Red is also used for “offline” and “no data”.',
+		sectionColors: 'Colours and thresholds',
+		levelGreen: 'Green',
+		levelYellow: 'Yellow',
+		levelOrange: 'Orange',
+		levelRed: 'Red',
+		moreThan: 'more than',
+		lessThan: 'less than',
+		unitPlayers: 'players',
+		hintColors: 'Thresholds are in players online and must decrease: green > yellow > orange. Red is also used for “offline” and “no data”.',
 		sectionBackground: 'Key background',
 		bgEmpty: 'No background',
 		bgPick: 'Choose image…',
@@ -215,7 +235,7 @@ const I18N = {
 			'<li>The key shows players online: for a cluster (RU1–RU9, EU1–EU5, USC, SA, ASIA) or for a whole region (ALL, RU, EU, NA, ASIA, Steam).</li>' +
 			'<li>The key refreshes on a timer; pressing the key refreshes the data immediately.</li>' +
 			'<li>“No data” means the request failed or the service did not return the entry; “offline” means the server is marked offline in the API response.</li>' +
-			'<li>The colour of the number depends on the server status (see “Status colours”).</li>' +
+			'<li>The colour of the number depends on player-count thresholds (see “Colours and thresholds”): by default green — over 30 000, yellow — over 20 000, orange — over 10 000, red — under 10 000.</li>' +
 			'<li>RU7 is currently missing from the wgstatus.com response: the key shows “no data”, and as soon as the server is back and appears in the response, the value is filled in automatically.</li>' +
 			'<li>The first line is the native Stream Deck title; it is off by default and its font is configured in the app, not here.</li>' +
 			'<li>The second and third lines are drawn by the plugin into the key image, so a custom image set on the key would hide them — remove it or set the background in the plugin settings.</li>' +
@@ -231,15 +251,21 @@ const el = {
 	server: document.getElementById('server'),
 	serverDetail: document.getElementById('serverDetail'),
 	interval: document.getElementById('interval'),
+	intervalInc: document.getElementById('intervalInc'),
+	intervalDec: document.getElementById('intervalDec'),
 	showName: document.getElementById('showName'),
 	nameOnly: document.getElementById('nameOnly'),
 	nameText: document.getElementById('nameText'),
 	nameFontFamily: document.getElementById('nameFontFamily'),
 	nameFontSize: document.getElementById('nameFontSize'),
+	nameFontSizeInc: document.getElementById('nameFontSizeInc'),
+	nameFontSizeDec: document.getElementById('nameFontSizeDec'),
 	nameColor: document.getElementById('nameColor'),
 	valueOnly: document.getElementById('valueOnly'),
 	valueFontFamily: document.getElementById('valueFontFamily'),
 	valueFontSize: document.getElementById('valueFontSize'),
+	valueFontSizeInc: document.getElementById('valueFontSizeInc'),
+	valueFontSizeDec: document.getElementById('valueFontSizeDec'),
 	nameY: document.getElementById('nameY'),
 	nameYDec: document.getElementById('nameYDec'),
 	nameYInc: document.getElementById('nameYInc'),
@@ -251,6 +277,8 @@ const el = {
 	unitText: document.getElementById('unitText'),
 	unitFontFamily: document.getElementById('unitFontFamily'),
 	unitFontSize: document.getElementById('unitFontSize'),
+	unitFontSizeInc: document.getElementById('unitFontSizeInc'),
+	unitFontSizeDec: document.getElementById('unitFontSizeDec'),
 	unitY: document.getElementById('unitY'),
 	unitYDec: document.getElementById('unitYDec'),
 	unitYInc: document.getElementById('unitYInc'),
@@ -268,6 +296,16 @@ const el = {
 	colorYellow: document.getElementById('colorYellow'),
 	colorOrange: document.getElementById('colorOrange'),
 	colorRed: document.getElementById('colorRed'),
+	thresholdGreen: document.getElementById('thresholdGreen'),
+	thresholdYellow: document.getElementById('thresholdYellow'),
+	thresholdOrange: document.getElementById('thresholdOrange'),
+	thresholdGreenInc: document.getElementById('thresholdGreenInc'),
+	thresholdGreenDec: document.getElementById('thresholdGreenDec'),
+	thresholdYellowInc: document.getElementById('thresholdYellowInc'),
+	thresholdYellowDec: document.getElementById('thresholdYellowDec'),
+	thresholdOrangeInc: document.getElementById('thresholdOrangeInc'),
+	thresholdOrangeDec: document.getElementById('thresholdOrangeDec'),
+	redRule: document.getElementById('redRule'),
 	helpBody: document.getElementById('helpBody')
 };
 
@@ -299,6 +337,18 @@ function normalizeBackground(value) {
 function normalizeNameText(value) {
 	const text = typeof value === 'string' ? value : '';
 	return text.replace(/[\r\n\t]+/g, ' ').trim().slice(0, NAME_TEXT_MAX);
+}
+
+// Пороги окраски по числу игроков: должны убывать (green > yellow > orange).
+// Считаем снизу вверх, как в src/servers.js.
+function normalizeThresholds(raw) {
+	const source = raw && typeof raw === 'object' ? raw : {};
+	const min = LIMITS.threshold.min;
+	const max = LIMITS.threshold.max;
+	const orange = clampInt(source.orange, min, max, DEFAULTS.thresholds.orange);
+	const yellow = clampInt(source.yellow, orange + 1, max, DEFAULTS.thresholds.yellow);
+	const green = clampInt(source.green, yellow + 1, max, DEFAULTS.thresholds.green);
+	return { green, yellow, orange };
 }
 
 function detectLanguage() {
@@ -380,6 +430,7 @@ function normalize(raw) {
 		unitY: clampInt(source.unitY, LIMITS.position.min, LIMITS.position.max, DEFAULTS.unitY),
 
 		background: normalizeBackground(source.background),
+		thresholds: normalizeThresholds(source.thresholds),
 		colors: {
 			green: normalizeColor(colors.green, DEFAULTS.colors.green),
 			yellow: normalizeColor(colors.yellow, DEFAULTS.colors.yellow),
@@ -485,6 +536,11 @@ function syncUi() {
 	el.colorOrange.value = settings.colors.orange;
 	el.colorRed.value = settings.colors.red;
 
+	el.thresholdGreen.value = String(settings.thresholds.green);
+	el.thresholdYellow.value = String(settings.thresholds.yellow);
+	el.thresholdOrange.value = String(settings.thresholds.orange);
+	el.redRule.textContent = `${t('lessThan')} ${settings.thresholds.orange} ${t('unitPlayers')}`;
+
 	const server = findServer(settings.server);
 	el.serverDetail.textContent = server.kind === 'total'
 		? `wgstatus.com · ${server.total}`
@@ -504,37 +560,64 @@ function syncBackground() {
 }
 
 // Какие поля активны: скрытая вторая строка приглушает свои настройки,
-// при включённой окраске по состоянию не нужен цвет цифр, при выключенной —
-// цвета уровней.
+// при включённой окраске по порогам не нужен цвет цифр, при выключенной —
+// цвета уровней и пороги. Стрелки на границах диапазона отключаются.
 function updateEnabledState() {
 	const showName = settings.showName;
 	const colorize = settings.colorize;
 	const showUnit = settings.showUnit;
+	const pos = LIMITS.position;
+	const fs = LIMITS.fontSize;
+	const iv = LIMITS.interval;
+	const th = LIMITS.threshold;
 
 	el.nameOnly.classList.toggle('is-disabled', !showName);
-	[el.nameText, el.nameFontFamily, el.nameFontSize, el.nameColor, el.nameY].forEach((input) => {
+	[el.nameText, el.nameFontFamily, el.nameFontSize, el.nameColor,
+		el.nameY, el.nameYDec, el.nameYInc,
+		el.nameFontSizeInc, el.nameFontSizeDec].forEach((input) => {
 		input.disabled = !showName;
 	});
+	if (showName) {
+		el.nameYDec.disabled = settings.nameY <= pos.min;
+		el.nameYInc.disabled = settings.nameY >= pos.max;
+		el.nameFontSizeDec.disabled = settings.nameFontSize <= fs.min;
+		el.nameFontSizeInc.disabled = settings.nameFontSize >= fs.max;
+	}
 
-	// Стрелки положения: на границе 0–144 шаг в эту сторону недоступен.
-	el.nameYDec.disabled = !showName || settings.nameY <= LIMITS.position.min;
-	el.nameYInc.disabled = !showName || settings.nameY >= LIMITS.position.max;
-	el.valueYDec.disabled = settings.valueY <= LIMITS.position.min;
-	el.valueYInc.disabled = settings.valueY >= LIMITS.position.max;
+	el.valueYDec.disabled = settings.valueY <= pos.min;
+	el.valueYInc.disabled = settings.valueY >= pos.max;
+	el.valueFontSizeDec.disabled = settings.valueFontSize <= fs.min;
+	el.valueFontSizeInc.disabled = settings.valueFontSize >= fs.max;
 
 	// Четвёртая строка: скрыта — её настройки недоступны.
 	el.unitOnly.classList.toggle('is-disabled', !showUnit);
-	[el.unitText, el.unitFontFamily, el.unitFontSize, el.unitY, el.unitColor].forEach((input) => {
+	[el.unitText, el.unitFontFamily, el.unitFontSize, el.unitY, el.unitColor,
+		el.unitFontSizeInc, el.unitFontSizeDec, el.unitYDec, el.unitYInc].forEach((input) => {
 		input.disabled = !showUnit;
 	});
-	el.unitYDec.disabled = !showUnit || settings.unitY <= LIMITS.position.min;
-	el.unitYInc.disabled = !showUnit || settings.unitY >= LIMITS.position.max;
+	if (showUnit) {
+		el.unitYDec.disabled = settings.unitY <= pos.min;
+		el.unitYInc.disabled = settings.unitY >= pos.max;
+		el.unitFontSizeDec.disabled = settings.unitFontSize <= fs.min;
+		el.unitFontSizeInc.disabled = settings.unitFontSize >= fs.max;
+	}
+
+	el.intervalDec.disabled = settings.interval <= iv.min;
+	el.intervalInc.disabled = settings.interval >= iv.max;
 
 	el.valueColor.disabled = colorize;
 	el.valueColorRow.classList.toggle('is-disabled', colorize);
 
-	[el.colorGreen, el.colorYellow, el.colorOrange, el.colorRed].forEach((input) => {
+	[el.colorGreen, el.colorYellow, el.colorOrange, el.colorRed,
+		el.thresholdGreen, el.thresholdYellow, el.thresholdOrange].forEach((input) => {
 		input.disabled = !colorize;
+	});
+	[['thresholdGreen', 'thresholdGreenInc', 'thresholdGreenDec'],
+		['thresholdYellow', 'thresholdYellowInc', 'thresholdYellowDec'],
+		['thresholdOrange', 'thresholdOrangeInc', 'thresholdOrangeDec']].forEach(([key, incId, decId]) => {
+		const value = settings.thresholds[key];
+		el[incId].disabled = !colorize || value >= th.max;
+		el[decId].disabled = !colorize || value <= th.min;
 	});
 	el.colorsSection.classList.toggle('is-disabled', !colorize);
 }
@@ -675,6 +758,42 @@ function onUnitYInc() {
 
 function onUnitColorChange() {
 	settings.unitColor = normalizeColor(el.unitColor.value, settings.unitColor);
+	save();
+}
+
+// Размер шрифта стрелками: ▲ — крупнее, ▼ — мельче, шаг 1 px.
+function moveSize(key, delta) {
+	const current = clampInt(settings[key], LIMITS.fontSize.min, LIMITS.fontSize.max, DEFAULTS[key]);
+	settings[key] = clampInt(current + delta, LIMITS.fontSize.min, LIMITS.fontSize.max, current);
+	save();
+}
+
+// Период обновления стрелками: ▲ — дольше, ▼ — короче, шаг 1 с.
+function moveInterval(delta) {
+	const current = clampInt(settings.interval, LIMITS.interval.min, LIMITS.interval.max, DEFAULTS.interval);
+	const next = clampInt(current + delta, LIMITS.interval.min, LIMITS.interval.max, current);
+	if (next === settings.interval) return;
+	settings.interval = next;
+	save();
+}
+
+// Порог окраски стрелками: ▲ — больше, ▼ — меньше, шаг 1 игрок;
+// порядок green > yellow > orange восстанавливается normalizeThresholds.
+function moveThreshold(key, delta) {
+	const th = LIMITS.threshold;
+	const current = settings.thresholds[key];
+	const next = clampInt(current + delta, th.min, th.max, current);
+	if (next === current) return;
+	settings.thresholds = normalizeThresholds(Object.assign({}, settings.thresholds, { [key]: next }));
+	save();
+}
+
+function onThresholdChange() {
+	settings.thresholds = normalizeThresholds({
+		green: el.thresholdGreen.value,
+		yellow: el.thresholdYellow.value,
+		orange: el.thresholdOrange.value
+	});
 	save();
 }
 
@@ -1006,6 +1125,21 @@ el.nameYDec.addEventListener('click', onNameYDec);
 el.nameYInc.addEventListener('click', onNameYInc);
 el.valueYDec.addEventListener('click', onValueYDec);
 el.valueYInc.addEventListener('click', onValueYInc);
+// Стрелки размера шрифта: ▲ — крупнее, ▼ — мельче, шаг 1 px.
+[['nameFontSizeInc', 'nameFontSize', 1], ['nameFontSizeDec', 'nameFontSize', -1],
+	['valueFontSizeInc', 'valueFontSize', 1], ['valueFontSizeDec', 'valueFontSize', -1],
+	['unitFontSizeInc', 'unitFontSize', 1], ['unitFontSizeDec', 'unitFontSize', -1]].forEach(([id, key, delta]) => {
+	el[id].addEventListener('click', () => moveSize(key, delta));
+});
+// Стрелки периода обновления: ▲ — дольше, ▼ — короче, шаг 1 с.
+el.intervalInc.addEventListener('click', () => moveInterval(1));
+el.intervalDec.addEventListener('click', () => moveInterval(-1));
+// Стрелки порогов окраски: ▲ — больше, ▼ — меньше, шаг 1 игрок.
+[['thresholdGreenInc', 'green', 1], ['thresholdGreenDec', 'green', -1],
+	['thresholdYellowInc', 'yellow', 1], ['thresholdYellowDec', 'yellow', -1],
+	['thresholdOrangeInc', 'orange', 1], ['thresholdOrangeDec', 'orange', -1]].forEach(([id, key, delta]) => {
+	el[id].addEventListener('click', () => moveThreshold(key, delta));
+});
 el.showUnit.addEventListener('change', onShowUnitChange);
 el.unitText.addEventListener('change', onUnitTextChange);
 el.unitText.addEventListener('blur', onUnitTextChange);
@@ -1026,6 +1160,10 @@ el.bgPreview.addEventListener('dragleave', onBgDragLeave);
 el.bgPreview.addEventListener('drop', onBgDrop);
 [el.colorGreen, el.colorYellow, el.colorOrange, el.colorRed, el.valueColor].forEach((input) => {
 	input.addEventListener('change', onColorChange);
+});
+[el.thresholdGreen, el.thresholdYellow, el.thresholdOrange].forEach((input) => {
+	input.addEventListener('change', onThresholdChange);
+	input.addEventListener('blur', onThresholdChange);
 });
 
 // Stream Deck вызывает эту функцию глобально после загрузки страницы
