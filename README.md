@@ -2,7 +2,7 @@
 
 | WoT Ping | StatusWoT |
 |---|---|
-| ![WoT Ping](wot-ping/images/hero.jpg) | ![StatusWoT](status-wot/images/hero.jpg) |
+| ![WoT Ping](wot-ping/images/hero.jpg) | ![StatusWoT](status-wot/images/hero.png) |
 
 Плагины для Elgato Stream Deck: исходники и готовые к установке пакеты.
 
@@ -89,7 +89,12 @@ npm run pack           # dist/<uuid>.streamDeckPlugin
   используется как thumbnail);
 - `gallery-2.png` — четыре состояния сервера: good / minor / major / офлайн;
 - `gallery-3.png` — property inspector и примеры оформления клавиш;
-- `icon-288.png` — иконка карточки продукта.
+- `icon-288.png` — иконка карточки продукта;
+- `hero.png` — шапка README.
+
+Фон галереи и шапки StatusWoT прозрачный (PNG с альфа-каналом): заголовки
+`#00B8D4`, названия, подсказки и примечания — серый `#748295`, поэтому
+изображения читаются на тёмной и светлой теме.
 
 ## Структура репозитория
 
