@@ -18,6 +18,20 @@ RU1        <- 2-я строка: надпись (по умолчанию имя 
 
 Ещё: [скриншот 1](images/screenshot-1.jpg) · [скриншот 4](images/screenshot-4.jpg)
 
+## Изображения для карточки в Elgato Marketplace
+
+Три изображения галереи (PNG, 1920 × 960) и иконка (PNG, 288 × 288) в
+`images/`:
+
+| Обзор устройства | Цветовые пороги | Настройки |
+|---|---|---|
+| ![Обзор](images/gallery-1.png) | ![Пороги](images/gallery-2.png) | ![Настройки](images/gallery-3.png) |
+
+- `gallery-1.png` — устройство с 14 серверами (также используется как thumbnail);
+- `gallery-2.png` — четыре уровня порогов: 45 / 90 / 140 мс и выше;
+- `gallery-3.png` — property inspector и примеры кастомных клавиш;
+- `icon-288.png` — иконка карточки продукта.
+
 ## Что умеет
 
 - Сервера в настройках: RU1–RU9, EU1–EU5.
@@ -136,7 +150,7 @@ RU1        <- 2-я строка: надпись (по умолчанию имя 
 | `src/background.js` | чтение файла фона по пути (запасной путь для PI) |
 | `rollup.config.mjs` | сборка `src/` → `com.bubuka.wotping.sdPlugin/bin/plugin.js` |
 | `com.bubuka.wotping.sdPlugin/` | готовый плагин: манифест, бандл, property inspector, иконки |
-| `images/` | `hero.jpg` для шапки README и скриншоты `screenshot-1…4` |
+| `images/` | `hero.jpg`, скриншоты `screenshot-1…4`, изображения Marketplace `gallery-1…3`, `icon-288` |
 | `publish.ps1` | сборка, проверка, упаковка и публикация в GitHub одной командой |
 
 ## Разработка
