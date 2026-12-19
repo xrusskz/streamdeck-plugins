@@ -3,11 +3,13 @@
 
   Клавиша состоит из трёх строк:
     1. Штатный заголовок (Title) — по умолчанию выключен в манифесте.
-    2. Надпись: по умолчанию имя выбранного сервера, свой шрифт/размер/цвет.
-    3. Пинг: свой шрифт и размер, окраска по порогам, включается чекбоксом.
+    2. Надпись: по умолчанию имя выбранного сервера, свой шрифт/размер/цвет;
+       скрывается чекбоксом.
+    3. Пинг: свой шрифт и размер, окраска по порогам; показывается всегда.
 
-  Обе нижние строки плагин рисует в картинке клавиши (SVG data-URI),
-  пинг измеряется ICMP через штатный ping.exe Windows.
+  Обе нижние строки плагин рисует в картинке клавиши (SVG data-URI) и ставит
+  каждую по своему Y в пикселях (0..144). Пинг измеряется ICMP через штатный
+  ping.exe Windows.
 */
 
 import streamDeck from '@elgato/streamdeck';
@@ -17,9 +19,7 @@ import { pingHost } from './ping.js';
 import { buildSvg, buildTitle, svgDataUri } from './key.js';
 import { readImageFile } from './background.js';
 
-const ACTION_UUID = 'com.bubuka.wotping.ping';
-
-/** @type {Map<string, {settings: object, timer: NodeJS.Timeout|null, busy: boolean, last: {ok: boolean, ms: number|null}|null, removed: boolean, title: string|null, titleParams: object}>} */
+/** @type {Map<string, {settings: object, timer: NodeJS.Timeout|null, busy: boolean, last: {ok: boolean, ms: number|null}|null, removed: boolean, title: string|null}>} */
 const contexts = new Map();
 
 function log(...args) {
@@ -40,8 +40,7 @@ function createState(settings) {
     busy: false,
     last: null,
     removed: false,
-    title: null,
-    titleParams: { showTitle: false, titleAlignment: 'top', titleFontSize: 12 }
+    title: null
   };
 }
 
@@ -63,12 +62,7 @@ async function render(ev) {
     await ev.action.setTitle(title);
   }
 
-  const svg = buildSvg(state.last, state.settings, {
-    serverName: server.name,
-    showTitle: state.titleParams.showTitle,
-    titleAlignment: state.titleParams.titleAlignment,
-    titleFontSize: state.titleParams.titleFontSize
-  });
+  const svg = buildSvg(state.last, state.settings, { serverName: server.name });
   await ev.action.setImage(svgDataUri(svg));
 }
 
@@ -165,21 +159,6 @@ streamDeck.settings.onDidReceiveSettings(async (ev) => {
   } else {
     schedule(ev, state);
   }
-});
-
-streamDeck.actions.onTitleParametersDidChange(async (ev) => {
-  const state = contexts.get(ev.action.id);
-  if (!state) return;
-
-  const params = ev.payload.titleParameters || {};
-  const next = {
-    showTitle: params.showTitle !== false,
-    titleAlignment: params.titleAlignment || 'top',
-    titleFontSize: Number(params.fontSize) || 12
-  };
-  if (JSON.stringify(state.titleParams) === JSON.stringify(next)) return;
-  state.titleParams = next;
-  await render(ev);
 });
 
 streamDeck.actions.onKeyDown((ev) => {

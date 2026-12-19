@@ -73,8 +73,9 @@ const DEFAULT_COLORS = {
 //   3. Третья строка — пинг: свой шрифт и размер, окраска по порогам.
 //      Показывается всегда.
 //
-// Обе нижние строки рисует плагин в картинке клавиши и располагает их вместе
-// (одно выравнивание по высоте на двоих).
+// Обе нижние строки рисует плагин в картинке клавиши. Положение по вертикали
+// задаётся для каждой строки отдельно: число в пикселях — координата Y верхнего
+// края строки от верха клавиши (0..144). По горизонтали текст всегда по центру.
 // ---------------------------------------------------------------------------
 
 const NAME_TEXT_MAX = 40;
@@ -87,9 +88,20 @@ const DEFAULT_SHOW_UNIT = true;
 // Окраска цифр по порогам: true — 4 уровня, false — один цвет (colors.value).
 const DEFAULT_COLORIZE = true;
 
-// Положение второй и третьей строк вместе (по горизонтали — всегда по центру).
-const VALIGNS = ['top', 'middle', 'bottom'];
-const DEFAULT_VALIGN = 'middle';
+// Положение по вертикали: Y верхнего края строки, 0..144 (размер клавиши).
+const CARD_HEIGHT = 144;
+const POSITION_MIN = 0;
+const POSITION_MAX = CARD_HEIGHT;
+const DEFAULT_NAME_Y = 32; // визуальный центр блока при стандартных размерах 26 и 70
+const DEFAULT_PING_Y = 64;
+
+// Прежняя версия (до 3.2) хранила одно выравнивание на обе строки — по нему
+// вычисляем начальные позиции при первом открытии настроек.
+const LEGACY_VALIGN_Y = {
+  top: { nameY: 8, pingY: 40 },
+  middle: { nameY: DEFAULT_NAME_Y, pingY: DEFAULT_PING_Y },
+  bottom: { nameY: 55, pingY: 87 }
+};
 
 // Фон клавиши: картинка выбирается в property inspector и лежит в настройках
 // как data-URI. Так же делают плагины вроде System Vitals — они рисуют фон
@@ -151,6 +163,10 @@ function normalizeSettings(raw, fallbackLanguage) {
   const legacyFont = FONTS.includes(source.fontFamily) ? source.fontFamily : DEFAULT_FONT_FAMILY;
   const hasLegacySize = Number.isFinite(Number(source.fontSize));
 
+  // Настройки до 3.2 хранили одно выравнивание (top/middle/bottom) на обе
+  // строки: по нему считаем стартовые Y, если координаты ещё не заданы.
+  const legacyY = LEGACY_VALIGN_Y[source.valign] || LEGACY_VALIGN_Y.middle;
+
   return {
     server: server.id,
     interval: clampInt(source.interval, INTERVAL_MIN, INTERVAL_MAX, DEFAULT_INTERVAL),
@@ -179,8 +195,9 @@ function normalizeSettings(raw, fallbackLanguage) {
     showUnit: typeof source.showUnit === 'boolean' ? source.showUnit : DEFAULT_SHOW_UNIT,
     colorize: typeof source.colorize === 'boolean' ? source.colorize : DEFAULT_COLORIZE,
 
-    // обе нижние строки располагаются вместе
-    valign: VALIGNS.includes(source.valign) ? source.valign : DEFAULT_VALIGN,
+    // обе нижние строки: Y верхнего края в пикселях от верха клавиши
+    nameY: clampInt(source.nameY, POSITION_MIN, POSITION_MAX, legacyY.nameY),
+    pingY: clampInt(source.pingY, POSITION_MIN, POSITION_MAX, legacyY.pingY),
 
     background: normalizeBackground(source.background),
     thresholds: normalizeThresholds(source.thresholds),
@@ -219,8 +236,11 @@ export {
   DEFAULT_NAME_COLOR,
   DEFAULT_SHOW_UNIT,
   DEFAULT_COLORIZE,
-  VALIGNS,
-  DEFAULT_VALIGN,
+  CARD_HEIGHT,
+  POSITION_MIN,
+  POSITION_MAX,
+  DEFAULT_NAME_Y,
+  DEFAULT_PING_Y,
   BACKGROUND_MAX_LENGTH,
   getServer,
   normalizeBackground,

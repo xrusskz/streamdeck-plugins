@@ -105,18 +105,24 @@
       </div>
     </section>
 
-    <!-- 6. Положение строк -->
+    <!-- 6. Положение по вертикали -->
     <section class="section">
       <div class="section-title" data-i18n="sectionPosition"></div>
       <div class="row">
-        <label class="label" for="valign" data-i18n="labelValign"></label>
-        <select id="valign" class="control">
-          <option value="top" data-i18n="valignTop"></option>
-          <option value="middle" data-i18n="valignMiddle"></option>
-          <option value="bottom" data-i18n="valignBottom"></option>
-        </select>
+        <label class="label" for="nameY" data-i18n="labelNameY"></label>
+        <div class="control inline">
+          <input id="nameY" type="number" min="0" max="144" step="1" value="32" />
+          <span class="unit" data-i18n="unitPxShort"></span>
+        </div>
       </div>
-      <div class="hint" data-i18n="hintValign"></div>
+      <div class="row">
+        <label class="label" for="pingY" data-i18n="labelPingY"></label>
+        <div class="control inline">
+          <input id="pingY" type="number" min="0" max="144" step="1" value="64" />
+          <span class="unit" data-i18n="unitPxShort"></span>
+        </div>
+      </div>
+      <div class="hint" data-i18n="hintPosition"></div>
     </section>
 
     <!-- 7. Цвета и пороги -->

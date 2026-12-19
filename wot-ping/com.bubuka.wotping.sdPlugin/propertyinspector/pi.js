@@ -25,7 +25,14 @@ const SERVERS = [
 ];
 
 const FONTS = ['Segoe UI', 'Arial', 'Tahoma', 'Verdana', 'Trebuchet MS', 'Calibri', 'Consolas'];
-const VALIGNS = ['top', 'middle', 'bottom'];
+
+// Настройки до 3.2 хранили одно выравнивание на обе строки — по нему считаем
+// стартовые Y (как и в src/servers.js).
+const LEGACY_VALIGN_Y = {
+  top: { nameY: 8, pingY: 40 },
+  middle: { nameY: 32, pingY: 64 },
+  bottom: { nameY: 55, pingY: 87 }
+};
 
 const DEFAULTS = {
   server: 'ru1',
@@ -45,7 +52,10 @@ const DEFAULTS = {
   showUnit: true,
   colorize: true,
 
-  valign: 'middle',
+  // положение по вертикали: Y верхнего края строки, px от верха клавиши
+  nameY: 32,
+  pingY: 64,
+
   background: '',
   thresholds: { green: 45, yellow: 90, orange: 140 },
   colors: {
@@ -61,6 +71,7 @@ const DEFAULTS = {
 const LIMITS = {
   interval: { min: 1, max: 99 },
   fontSize: { min: 12, max: 120 },
+  position: { min: 0, max: 144 },
   threshold: { min: 1, max: 6000 }
 };
 
@@ -88,19 +99,18 @@ const I18N = {
     labelShowName: 'Показывать строку',
     hintName: 'Пустое поле — выводится имя выбранного сервера. Можно вписать свой текст (до 40 символов).',
     sectionPing: 'Третья строка — пинг',
-    sectionPosition: 'Положение строк',
-    hintValign: 'Обе нижние строки двигаются вместе. По горизонтали текст всегда по центру.',
+    sectionPosition: 'Положение по вертикали',
+    labelNameY: 'Вторая строка',
+    labelPingY: 'Третья строка',
+    unitPxShort: 'px',
+    hintPosition: 'Верхний край строки в пикселях от верха клавиши: 0 — самый верх, 144 — самый низ. У каждой строки своё значение, по горизонтали текст всегда по центру. Первая строка — штатный заголовок, его место задаётся в приложении Stream Deck.',
     labelFont: 'Шрифт',
     labelSize: 'Размер',
     unitPx: 'px',
     labelUnit: 'Показывать «мс»',
-    labelValign: 'По высоте',
-    valignTop: 'Сверху',
-    valignMiddle: 'По центру',
-    valignBottom: 'Снизу',
     labelColorize: 'Окрашивать по порогам',
     labelValueColor: 'Цвет цифр',
-    hintPing: 'Шрифт и размер цифр пинга. Если строки не помещаются, обе уменьшаются автоматически.',
+    hintPing: 'Шрифт и размер цифр пинга. Слишком широкий текст подгоняется по ширине клавиши.',
     hintColorize: 'Снимите галочку, чтобы все цифры были одного цвета. «Недоступен» всегда красный.',
     sectionColors: 'Цвета и пороги',
     levelGreen: 'Зелёный',
@@ -146,19 +156,18 @@ const I18N = {
     labelShowName: 'Show the line',
     hintName: 'Leave empty to show the selected server name. You can type your own text (up to 40 characters).',
     sectionPing: 'Third line — ping',
-    sectionPosition: 'Line position',
-    hintValign: 'Both lines move together. Horizontally the text is always centred.',
+    sectionPosition: 'Vertical position',
+    labelNameY: 'Second line',
+    labelPingY: 'Third line',
+    unitPxShort: 'px',
+    hintPosition: 'Top edge of the line in pixels from the top of the key: 0 is the very top, 144 is the very bottom. Each line has its own value; horizontally the text is always centred. The first line is the native title, its position is set in the Stream Deck app.',
     labelFont: 'Font',
     labelSize: 'Size',
     unitPx: 'px',
     labelUnit: 'Show “ms”',
-    labelValign: 'Vertical',
-    valignTop: 'Top',
-    valignMiddle: 'Middle',
-    valignBottom: 'Bottom',
     labelColorize: 'Colour by thresholds',
     labelValueColor: 'Digit colour',
-    hintPing: 'Font and size of the ping digits. If the lines do not fit, both are reduced automatically.',
+    hintPing: 'Font and size of the ping digits. Text that is too wide is scaled to fit the key.',
     hintColorize: 'Clear the checkbox to use one colour for all digits. “Unavailable” is always red.',
     sectionColors: 'Colours and thresholds',
     levelGreen: 'Green',
@@ -208,7 +217,8 @@ const el = {
   pingOnly: document.getElementById('pingOnly'),
   pingFontFamily: document.getElementById('pingFontFamily'),
   pingFontSize: document.getElementById('pingFontSize'),
-  valign: document.getElementById('valign'),
+  nameY: document.getElementById('nameY'),
+  pingY: document.getElementById('pingY'),
   showUnit: document.getElementById('showUnit'),
   colorize: document.getElementById('colorize'),
   valueColor: document.getElementById('valueColor'),
@@ -285,6 +295,9 @@ function normalize(raw) {
     ? clampInt(source.fontSize, LIMITS.fontSize.min, LIMITS.fontSize.max, fallback)
     : fallback);
 
+  // Старое выравнивание (top/middle/bottom) → стартовые Y для строк
+  const legacyY = LEGACY_VALIGN_Y[source.valign] || LEGACY_VALIGN_Y.middle;
+
   return {
     server: findServer(source.server).id,
     interval: clampInt(source.interval, LIMITS.interval.min, LIMITS.interval.max, DEFAULTS.interval),
@@ -303,7 +316,9 @@ function normalize(raw) {
     showUnit: typeof source.showUnit === 'boolean' ? source.showUnit : DEFAULTS.showUnit,
     colorize: typeof source.colorize === 'boolean' ? source.colorize : DEFAULTS.colorize,
 
-    valign: VALIGNS.includes(source.valign) ? source.valign : DEFAULTS.valign,
+    nameY: clampInt(source.nameY, LIMITS.position.min, LIMITS.position.max, legacyY.nameY),
+    pingY: clampInt(source.pingY, LIMITS.position.min, LIMITS.position.max, legacyY.pingY),
+
     background: normalizeBackground(source.background),
     thresholds: normalizeThresholds(source.thresholds),
     colors: {
@@ -371,7 +386,8 @@ function syncUi() {
   el.nameColor.value = settings.nameColor;
   el.pingFontFamily.value = settings.pingFontFamily;
   el.pingFontSize.value = String(settings.pingFontSize);
-  el.valign.value = settings.valign;
+  el.nameY.value = String(settings.nameY);
+  el.pingY.value = String(settings.pingY);
   el.showUnit.checked = settings.showUnit;
   el.colorize.checked = settings.colorize;
   el.valueColor.value = settings.colors.value;
@@ -413,7 +429,7 @@ function updateEnabledState() {
   const colorize = settings.colorize;
 
   el.nameOnly.classList.toggle('is-disabled', !showName);
-  [el.nameText, el.nameFontFamily, el.nameFontSize, el.nameColor].forEach((input) => {
+  [el.nameText, el.nameFontFamily, el.nameFontSize, el.nameColor, el.nameY].forEach((input) => {
     input.disabled = !showName;
   });
 
@@ -498,8 +514,13 @@ function onPingSizeChange() {
   save();
 }
 
-function onValignChange() {
-  settings.valign = VALIGNS.includes(el.valign.value) ? el.valign.value : DEFAULTS.valign;
+function onNameYChange() {
+  settings.nameY = clampInt(el.nameY.value, LIMITS.position.min, LIMITS.position.max, settings.nameY);
+  save();
+}
+
+function onPingYChange() {
+  settings.pingY = clampInt(el.pingY.value, LIMITS.position.min, LIMITS.position.max, settings.pingY);
   save();
 }
 
@@ -834,7 +855,10 @@ el.nameColor.addEventListener('change', onNameColorChange);
 el.pingFontFamily.addEventListener('change', onPingFontChange);
 el.pingFontSize.addEventListener('change', onPingSizeChange);
 el.pingFontSize.addEventListener('blur', onPingSizeChange);
-el.valign.addEventListener('change', onValignChange);
+el.nameY.addEventListener('change', onNameYChange);
+el.nameY.addEventListener('blur', onNameYChange);
+el.pingY.addEventListener('change', onPingYChange);
+el.pingY.addEventListener('blur', onPingYChange);
 el.showUnit.addEventListener('change', onShowUnitChange);
 el.colorize.addEventListener('change', onColorizeChange);
 el.language.addEventListener('change', onLanguageChange);
