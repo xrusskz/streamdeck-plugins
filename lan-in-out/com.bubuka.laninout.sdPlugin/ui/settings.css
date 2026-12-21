@@ -1,0 +1,329 @@
+/*
+  Оформление property inspector в стиле PingSWoT / StatusWoT.
+  Стилизуем вручную (без CDN sdpi-components), чтобы инспектор работал офлайн
+  и совпадал по виду со штатными панелями.
+*/
+
+:root {
+  --bg: transparent;
+  --bg-input: #3d3d3d;
+  --border: #4a4a4a;
+  --border-dim: #3a3a3a;
+  --text: #d8d8d8;
+  --text-dim: #9a9a9a;
+  --focus: #7a7a7a;
+  --accent: #00b8d4;   /* заголовки разделов */
+  --name: #9a9a9a;     /* названия полей */
+  --muted: #9a9a9a;    /* подсказки и примечания */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.pi {
+  padding: 8px 10px 16px;
+}
+
+.section {
+  padding: 8px 0 10px;
+  border-bottom: 1px solid var(--border-dim);
+}
+
+.section:last-of-type {
+  border-bottom: none;
+}
+
+.section-title {
+  margin-bottom: 6px;
+  color: #00b8d4;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.row:last-child {
+  margin-bottom: 0;
+}
+
+.row.check {
+  gap: 8px;
+  padding-left: 2px;
+}
+
+.check-label {
+  color: var(--name);
+}
+
+.label {
+  flex: 0 0 84px;
+  color: var(--name);
+  text-align: right;
+  font-weight: 600;
+}
+
+.control {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+select,
+input[type="number"],
+input[type="text"] {
+  width: 100%;
+  padding: 5px 6px;
+  background: var(--bg-input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+select:focus,
+input[type="number"]:focus,
+input[type="text"]:focus {
+  border-color: var(--focus);
+}
+
+input[type="text"]::placeholder {
+  color: #7d7d7d;
+}
+
+input[type="number"] {
+  flex: 0 0 64px;
+  width: 64px;
+}
+
+.unit {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.hint {
+  margin-top: 4px;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+  white-space: pre-line;
+}
+
+.hint:last-child {
+  margin-bottom: 0;
+}
+
+.is-disabled {
+  opacity: 0.45;
+}
+
+/* Фон клавиши */
+.bg-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.bg-preview {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #0e1319 center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.bg-preview.is-filled .bg-empty {
+  display: none;
+}
+
+.bg-preview.is-drop {
+  border-color: #5b8def;
+}
+
+.bg-empty {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.2;
+  padding: 0 4px;
+}
+
+.bg-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 8px;
+  background: var(--bg-input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn:hover {
+  border-color: var(--focus);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Поле выбора файла остаётся в разметке и доступно для клика (в Stream Deck
+   диалог открывается по клику на label), но визуально скрыто. display:none
+   использовать нельзя — часть движков тогда диалог не открывает. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  pointer-events: none;
+}
+
+/* Числовые поля со стрелками шага: без штатных спиннеров number-поля,
+   чтобы направление кнопок ▲/▼ было осмысленным. */
+input.pos-input {
+  flex: 0 0 46px;
+  width: 46px;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+input.pos-input::-webkit-inner-spin-button,
+input.pos-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Кнопки-стрелки ▲/▼: 22×22, в ряд справа от поля. */
+.step-btn {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: var(--bg-input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 9px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-btn:hover:not(:disabled) {
+  border-color: var(--focus);
+}
+
+.step-btn:active:not(:disabled) {
+  background: var(--border);
+}
+
+.step-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.hint-error {
+  color: #ef6b6b;
+}
+
+input[type="color"] {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 22px;
+  padding: 0;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 2px;
+}
+
+input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 2px;
+}
+
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+/* Сворачиваемая справка */
+.help {
+  margin-top: 10px;
+  border-top: 1px solid var(--border-dim);
+  padding-top: 8px;
+}
+
+.help summary {
+  color: #00b8d4;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.help-body {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+
+/* Чекбокс единицы скорости в разделе 4-й строки */
+.row-unit {
+  margin-top: 6px;
+}

@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"SDKVersion": 3,
+	"UUID": "com.bubuka.laninout",
+	"Name": "LanInOut",
+	"Version": "1.0.0.0",
+	"Author": "Bubuka",
+	"URL": "https://github.com/xrusskz/streamdeck-plugins/tree/main/lan-in-out",
+	"Description": "Shows incoming and outgoing traffic of the wired LAN (Ethernet) adapter on a Stream Deck key and automatically falls back to Wi-Fi traffic when LAN speed drops below the configurable threshold (10 KB/s by default). Four independently styled lines: LAN/WiFi label, incoming speed with a down arrow or In label, outgoing speed with an up arrow or Out label, and the speed unit (KB/s or MB/s, or custom text). Each line has its own text, font, size, color and vertical position (0-144 px). Custom key background, update interval 1-100 seconds, English/Russian settings. Traffic is read from Windows network adapter counters and includes local network traffic. Requires Windows 10 or later and Stream Deck 7.1 or later.",
+	"SupportURL": "https://github.com/xrusskz/streamdeck-plugins/issues",
+	"Category": "LanInOut",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"Icon": "imgs/plugin/marketplace",
+	"CodePath": "bin/plugin.js",
+	"Nodejs": {
+		"Version": "24"
+	},
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Actions": [
+		{
+			"UUID": "com.bubuka.laninout.traffic",
+			"Name": "LanInOut",
+			"Tooltip": "Incoming and outgoing internet traffic of LAN with automatic fallback to Wi-Fi",
+			"Icon": "imgs/actions/traffic/icon",
+			"PropertyInspectorPath": "ui/settings.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"UserTitleEnabled": false,
+			"SupportedInMultiActions": false,
+			"States": [
+				{
+					"Image": "imgs/actions/traffic/key",
+					"Name": "LanInOut",
+					"Title": "",
+					"TitleAlignment": "middle",
+					"ShowTitle": false
+				}
+			]
+		}
+	]
+}
